@@ -41,13 +41,13 @@ def verified(path: Path, item: dict) -> bool:
     return digest.hexdigest() == item["sha256"]
 
 
-def fetch() -> None:
+def fetch(manifest: dict = SOURCES) -> None:
     """Download only the manifest; never extract an archive or run remote code."""
     root = data_dir()
     root.mkdir(exist_ok=True, parents=True)
-    if sum(v["size"] for v in SOURCES.values()) > CAP:
+    if sum(v["size"] for v in manifest.values()) > CAP:
         raise ValueError("Manifest would exceed data cap")
-    for name, item in SOURCES.items():
+    for name, item in manifest.items():
         dst = root / name
         if verified(dst, item):
             print("verified", name)

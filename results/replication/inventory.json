@@ -1,0 +1,1447 @@
+{
+  "banks": [
+    {
+      "excluded": 0,
+      "file": "books1-dickens-anchor-pg1400.txt.bin",
+      "group_digest": "42f354165629be8debd65417b9ef5a54034c374cafb83866ebb7fde6eb817498",
+      "groups": 1,
+      "label": "dickens",
+      "panel": "books1",
+      "role": "anchor",
+      "sha256": "35db72fc9f167b77029976d0f9cf46cf77bc16b7d4e34add3f27cafdd3a693b6",
+      "source": "pg1400.txt",
+      "windows": 5938
+    },
+    {
+      "excluded": 0,
+      "file": "books1-dickens-base-pg730.txt.bin",
+      "group_digest": "75c0bec80df60f0a40e27aa5f993cd73d263861f17e8d00bf9025375d4b4570e",
+      "groups": 1,
+      "label": "dickens",
+      "panel": "books1",
+      "role": "base",
+      "sha256": "19770fd9b0935c257482811281b61859cb529dcad0beb3301c92752440363624",
+      "source": "pg730.txt",
+      "windows": 5083
+    },
+    {
+      "excluded": 0,
+      "file": "books1-dickens-base-pg766.txt.bin",
+      "group_digest": "f890f8216bee260858d2a9789e9c1fe6e25ea3076efe82f81e7f8fe8d9b86c00",
+      "groups": 1,
+      "label": "dickens",
+      "panel": "books1",
+      "role": "base",
+      "sha256": "9d61b72531f0321ac0ed9eeed8377a947c0d2d7ceb8d6bbe12409327fe8bc661",
+      "source": "pg766.txt",
+      "windows": 11698
+    },
+    {
+      "excluded": 0,
+      "file": "books1-dickens-test-pg98.txt.bin",
+      "group_digest": "bdcd7125028acaf20b6c74d4498100bfe7259253edb6ef93265bb97fee3d0faa",
+      "groups": 1,
+      "label": "dickens",
+      "panel": "books1",
+      "role": "test",
+      "sha256": "16b20ec7cadc56a2a29288795274d8754615877af267bde8ee22265b8d07b126",
+      "source": "pg98.txt",
+      "windows": 4433
+    },
+    {
+      "excluded": 0,
+      "file": "books1-doyle-anchor-pg1661.txt.bin",
+      "group_digest": "1812c3090509977c17c73a806d6c02ff62500629c545629ff0c22b7d6a8a6f40",
+      "groups": 1,
+      "label": "doyle",
+      "panel": "books1",
+      "role": "anchor",
+      "sha256": "598bbc0f33c3ccffe22d15718003ace8125faff26ad073b648702889d01829d1",
+      "source": "pg1661.txt",
+      "windows": 3298
+    },
+    {
+      "excluded": 0,
+      "file": "books1-doyle-base-pg108.txt.bin",
+      "group_digest": "01ae7dab1c4ecfca670d20bea85fd29e22a9828c15a6095f4c8522808adcc32a",
+      "groups": 1,
+      "label": "doyle",
+      "panel": "books1",
+      "role": "base",
+      "sha256": "46a4ab33fe7f2e54692546869881dac85b560c5c484cfd41d2dfedf9ec42da47",
+      "source": "pg108.txt",
+      "windows": 3649
+    },
+    {
+      "excluded": 0,
+      "file": "books1-doyle-base-pg834.txt.bin",
+      "group_digest": "af18483e13de7a56e5d453a1ac6856db1974ddafefa4fb37391cc6452794e5b4",
+      "groups": 1,
+      "label": "doyle",
+      "panel": "books1",
+      "role": "base",
+      "sha256": "e06d1c83fb8820d2d8a61fbe8d34c9217bb1dfc4daad9e218d515133efe14202",
+      "source": "pg834.txt",
+      "windows": 3090
+    },
+    {
+      "excluded": 0,
+      "file": "books1-doyle-test-pg2852.txt.bin",
+      "group_digest": "eff5fffc551abb752ff2bd44c4426416df263a2ae97525ea074f510277be7d6a",
+      "groups": 1,
+      "label": "doyle",
+      "panel": "books1",
+      "role": "test",
+      "sha256": "271e555ffb37a8aea99a17595ddc176184130727dc85235ef8f0c2499b6a4dd2",
+      "source": "pg2852.txt",
+      "windows": 1851
+    },
+    {
+      "excluded": 0,
+      "file": "books1-twain-anchor-pg76.txt.bin",
+      "group_digest": "7b3b27fb9843cf99d95e45e5008f74cf4c03f3f4bddb889a2a1f5dd471b4c5ce",
+      "groups": 1,
+      "label": "twain",
+      "panel": "books1",
+      "role": "anchor",
+      "sha256": "783d1a8ecafdc373b213318bf0ab5a38383df17dfac3503e7d76c64fa06074e3",
+      "source": "pg76.txt",
+      "windows": 3433
+    },
+    {
+      "excluded": 0,
+      "file": "books1-twain-base-pg74.txt.bin",
+      "group_digest": "29b779959922bfba4d10bf65e62267aabca23fb1959308b6ee553da49e4f2afb",
+      "groups": 1,
+      "label": "twain",
+      "panel": "books1",
+      "role": "base",
+      "sha256": "4ffa7693cc0b19cc8025ce334274f946194eb3dd12f7ef937a6e5da447560925",
+      "source": "pg74.txt",
+      "windows": 2200
+    },
+    {
+      "excluded": 0,
+      "file": "books1-twain-base-pg86.txt.bin",
+      "group_digest": "ae1cbc3272dd6ce609185c3301b6f0a5b7cca86bb8e24965e08833e7bc866a2a",
+      "groups": 1,
+      "label": "twain",
+      "panel": "books1",
+      "role": "base",
+      "sha256": "025a7b4b50b6c963c9854cb835233b288c85acece9ed0b8579530f77ac32161a",
+      "source": "pg86.txt",
+      "windows": 4085
+    },
+    {
+      "excluded": 0,
+      "file": "books1-twain-test-pg1837.txt.bin",
+      "group_digest": "447d484a0166e83aa8b168d49f4c5452b210ef2889de4e3a5e9e6ae0d835c18c",
+      "groups": 1,
+      "label": "twain",
+      "panel": "books1",
+      "role": "test",
+      "sha256": "6475bdedcb5a33c28faa66ba0a39bb622ae30122450f435e3eb5fb9998081a8f",
+      "source": "pg1837.txt",
+      "windows": 2347
+    },
+    {
+      "excluded": 0,
+      "file": "books2-eliot-anchor-pg145.txt.bin",
+      "group_digest": "c0c37a5ff8da45f5b6e227fcd01e682bc21cff053d7fd15d22ab629f5f568c8a",
+      "groups": 1,
+      "label": "eliot",
+      "panel": "books2",
+      "role": "anchor",
+      "sha256": "4777bf1252c6ffccabe6be045eff817ddeb1ed5a4d66645bcd786bd605b49f35",
+      "source": "pg145.txt",
+      "windows": 11536
+    },
+    {
+      "excluded": 0,
+      "file": "books2-eliot-base-pg507.txt.bin",
+      "group_digest": "a8238cba42042bc5676017e94ae595a6a74248d9ac7e460c8ad397adfa5ec853",
+      "groups": 1,
+      "label": "eliot",
+      "panel": "books2",
+      "role": "base",
+      "sha256": "541f1c88254558a921b8b7bb732d4872a24787cb9413f6596d33309eb820617a",
+      "source": "pg507.txt",
+      "windows": 7688
+    },
+    {
+      "excluded": 0,
+      "file": "books2-eliot-base-pg550.txt.bin",
+      "group_digest": "a3df76d30d22705b8cbac10462da615ee954f4ba51b09305d5bf5a0232fd508b",
+      "groups": 1,
+      "label": "eliot",
+      "panel": "books2",
+      "role": "base",
+      "sha256": "1a456dd9293656a3beac932b821f87c6d578fb22b1879927817b545b8c66fbba",
+      "source": "pg550.txt",
+      "windows": 2655
+    },
+    {
+      "excluded": 0,
+      "file": "books2-eliot-test-pg6688.txt.bin",
+      "group_digest": "ed6df8cc6a27b62c7d067f74feb6b03456b19e69c868dc6c22f83b05b4ccf3f5",
+      "groups": 1,
+      "label": "eliot",
+      "panel": "books2",
+      "role": "test",
+      "sha256": "bf05d1a26852768873d5ed1c6d3801aed4bf443f9da21105a8a10e43b06cf818",
+      "source": "pg6688.txt",
+      "windows": 7335
+    },
+    {
+      "excluded": 0,
+      "file": "books2-hardy-anchor-pg110.txt.bin",
+      "group_digest": "b59e5a45c3aee7807cd97da91c729cdf4b3db374ed55295035e974f457c5d355",
+      "groups": 1,
+      "label": "hardy",
+      "panel": "books2",
+      "role": "anchor",
+      "sha256": "0187e2240ea573425346c9af3c21af79274d359793d9529ed4e4963948b4004a",
+      "source": "pg110.txt",
+      "windows": 5078
+    },
+    {
+      "excluded": 0,
+      "file": "books2-hardy-base-pg107.txt.bin",
+      "group_digest": "eb89cd9deddda0ed060f27b86fc88c416c2ee2052c6fa2baf46892d1bdbfcb6b",
+      "groups": 1,
+      "label": "hardy",
+      "panel": "books2",
+      "role": "base",
+      "sha256": "465e19bc9b30b9fcd3397dac4e66a9106037250c504214d95114567812ac5d54",
+      "source": "pg107.txt",
+      "windows": 4478
+    },
+    {
+      "excluded": 0,
+      "file": "books2-hardy-base-pg122.txt.bin",
+      "group_digest": "f114f60dec3c42c28d63c9ac03b6692c412ecf84531ae11d56644a15551c091d",
+      "groups": 1,
+      "label": "hardy",
+      "panel": "books2",
+      "role": "base",
+      "sha256": "b4b40e2d7dbdc832553b562eacd84cc954aa050e75a502bf8ae79ff00474bc5b",
+      "source": "pg122.txt",
+      "windows": 4502
+    },
+    {
+      "excluded": 0,
+      "file": "books2-hardy-test-pg143.txt.bin",
+      "group_digest": "774fcbb8fd2f7190c4ed9da6332859e636beb4560edf5d703a897087263161e8",
+      "groups": 1,
+      "label": "hardy",
+      "panel": "books2",
+      "role": "test",
+      "sha256": "c42865997937a74e9f66ce270f95817a1c2ba03b6db8d8aacba7f353639faca6",
+      "source": "pg143.txt",
+      "windows": 3948
+    },
+    {
+      "excluded": 0,
+      "file": "books2-wells-anchor-pg36.txt.bin",
+      "group_digest": "f90d68fca66a8d4f6082605c6b69be813caa9956d65a55f6998b78725be23d02",
+      "groups": 1,
+      "label": "wells",
+      "panel": "books2",
+      "role": "anchor",
+      "sha256": "0f1a412df2575f49c6d19a32f5d7f093db817e00639acb06a6118ed5ca8509ad",
+      "source": "pg36.txt",
+      "windows": 2189
+    },
+    {
+      "excluded": 0,
+      "file": "books2-wells-base-pg159.txt.bin",
+      "group_digest": "c26e24ed237e2b6ab1c35ee9e496112559e7f27fb5975f2432a4262311ec6311",
+      "groups": 1,
+      "label": "wells",
+      "panel": "books2",
+      "role": "base",
+      "sha256": "d1a36ccdab24c9b7c529be4c80d3c157509b4f4d7ba9408dec1744f2ff34c609",
+      "source": "pg159.txt",
+      "windows": 1526
+    },
+    {
+      "excluded": 0,
+      "file": "books2-wells-base-pg5230.txt.bin",
+      "group_digest": "76cc1698bef7f67f6da6c50582400d66ff7d00f37a2a46e2a5e25d2fb038660f",
+      "groups": 1,
+      "label": "wells",
+      "panel": "books2",
+      "role": "base",
+      "sha256": "95615580d64bca26e272eb784035ed5b16b2cc16cbf2ec93f7f67b3acba13b23",
+      "source": "pg5230.txt",
+      "windows": 1607
+    },
+    {
+      "excluded": 0,
+      "file": "books2-wells-test-pg35.txt.bin",
+      "group_digest": "9bad12ab81c2c8870b22032df2eb69ed313196ac5f632395824fd303bb12618b",
+      "groups": 1,
+      "label": "wells",
+      "panel": "books2",
+      "role": "test",
+      "sha256": "7a3deb1ed0ae6f46c5dd5d544e3b5086a6f2d09f1409d97cb4c4bd8069f74906",
+      "source": "pg35.txt",
+      "windows": 1252
+    },
+    {
+      "excluded": 4,
+      "file": "code1-cpp-anchor-abseil-cpp.tar.gz.bin",
+      "group_digest": "a7eac387e1384be719b25a0329f3eec47f85115af1ba814d7f27175e8f7c3b98",
+      "groups": 69,
+      "label": "cpp",
+      "panel": "code1",
+      "role": "anchor",
+      "sha256": "c84037edbcae64df7245fc542e293530a42f4a26ea74cf75a93b8fa792d56d7c",
+      "source": "abseil-cpp.tar.gz",
+      "windows": 4306
+    },
+    {
+      "excluded": 5,
+      "file": "code1-cpp-anchor-rocksdb.tar.gz.bin",
+      "group_digest": "51ea20e35c54d78dffc04188308704a479d31005a7aa9b40c6b4c4034da89cd1",
+      "groups": 211,
+      "label": "cpp",
+      "panel": "code1",
+      "role": "anchor",
+      "sha256": "de990e1ea024c00d0635b41e35d142251c17e56ed6e4f5638f023b8c485a9223",
+      "source": "rocksdb.tar.gz",
+      "windows": 24823
+    },
+    {
+      "excluded": 2,
+      "file": "code1-cpp-base-abseil-cpp.tar.gz.bin",
+      "group_digest": "1f50bf49c16346cc3d3e80ac8b1a55e00ff03a034d0f1203be7b1bfdec5cbcc5",
+      "groups": 83,
+      "label": "cpp",
+      "panel": "code1",
+      "role": "base",
+      "sha256": "f3290eca6f04dc98732680c8894ceb2d26056edfcf7db54e704035daf7596286",
+      "source": "abseil-cpp.tar.gz",
+      "windows": 6188
+    },
+    {
+      "excluded": 3,
+      "file": "code1-cpp-base-rocksdb.tar.gz.bin",
+      "group_digest": "e302d867f70267a334970b7f37d9645d137f0efe7a0692d16dfa817927d8e3df",
+      "groups": 232,
+      "label": "cpp",
+      "panel": "code1",
+      "role": "base",
+      "sha256": "45949935acf7a3d75c5c51d7c4f8fe72b3d17d8a2b724a652f79e8ed192a4fd5",
+      "source": "rocksdb.tar.gz",
+      "windows": 29380
+    },
+    {
+      "excluded": 9,
+      "file": "code1-cpp-test-folly.tar.gz.bin",
+      "group_digest": "0c2fd4cc618a34caa8093ecc55a5862fbb2ce6c8841a9ff4ba0987505dbb6068",
+      "groups": 317,
+      "label": "cpp",
+      "panel": "code1",
+      "role": "test",
+      "sha256": "e1b8649f994468c4f4e17c60d38aad98dd5156d94614296b1f65b8eeca114125",
+      "source": "folly.tar.gz",
+      "windows": 14685
+    },
+    {
+      "excluded": 24,
+      "file": "code1-java-anchor-commons-lang.tar.gz.bin",
+      "group_digest": "b2b52a57ba7d3d2952d9faaf0b71ec0ca397ecb293184252f7f3ccb1f7fb37f5",
+      "groups": 100,
+      "label": "java",
+      "panel": "code1",
+      "role": "anchor",
+      "sha256": "bd02ff33293ace71079de1edf3a2c0ad17bf3607655107fddd60f720f046b6c6",
+      "source": "commons-lang.tar.gz",
+      "windows": 8484
+    },
+    {
+      "excluded": 264,
+      "file": "code1-java-anchor-guava.tar.gz.bin",
+      "group_digest": "40bcfe98e853f98272b987f09e9ccdd26f83eb3a8d616f3423d52df558b1ced4",
+      "groups": 291,
+      "label": "java",
+      "panel": "code1",
+      "role": "anchor",
+      "sha256": "cd342e6859815a528beec74a0d5e62af4dfff3e10d48d10bf8820fdba3de439e",
+      "source": "guava.tar.gz",
+      "windows": 20354
+    },
+    {
+      "excluded": 15,
+      "file": "code1-java-base-commons-lang.tar.gz.bin",
+      "group_digest": "5d8c23c58480a5085c8e07e8699987bd32b8ee49b20ea1b82d628247571af363",
+      "groups": 128,
+      "label": "java",
+      "panel": "code1",
+      "role": "base",
+      "sha256": "82b539fb6f7dd725ce21f4cdebd2ef03c7296eda35ee6ff0bef3323df332eb66",
+      "source": "commons-lang.tar.gz",
+      "windows": 12461
+    },
+    {
+      "excluded": 300,
+      "file": "code1-java-base-guava.tar.gz.bin",
+      "group_digest": "2a9f90b38e767483ac79792f1d6ae97670369efd20444db2926c73dc45de4a8c",
+      "groups": 307,
+      "label": "java",
+      "panel": "code1",
+      "role": "base",
+      "sha256": "3a20da8018dfc6c681783f5420a07137aab2e6c0567979ea4677c6a18308c86b",
+      "source": "guava.tar.gz",
+      "windows": 20458
+    },
+    {
+      "excluded": 112,
+      "file": "code1-java-test-jackson-databind.tar.gz.bin",
+      "group_digest": "7fd9d9a86cba9e0185fdcf81eeb580c84fb77c650fa8ace132847cf190d16d48",
+      "groups": 454,
+      "label": "java",
+      "panel": "code1",
+      "role": "test",
+      "sha256": "f7f025b64c8a4daaade3e63d9d88a8ec373acba40c1785d57ea5b8b61d70765b",
+      "source": "jackson-databind.tar.gz",
+      "windows": 30606
+    },
+    {
+      "excluded": 42,
+      "file": "code1-python-anchor-django.tar.gz.bin",
+      "group_digest": "56744d7d0a189a92078454b1849d0ec714f1c1e4e91eeae229838e75977893d8",
+      "groups": 333,
+      "label": "python",
+      "panel": "code1",
+      "role": "anchor",
+      "sha256": "078617430e5afb3fc59f7dc28add11c91e325216e0415873d20267ade87e5bc3",
+      "source": "django.tar.gz",
+      "windows": 15115
+    },
+    {
+      "excluded": 14,
+      "file": "code1-python-anchor-sqlalchemy.tar.gz.bin",
+      "group_digest": "a4aec2069cd7b46ff0326c0477ccd18cccf0f9a7341384966bf856b3abc071bf",
+      "groups": 100,
+      "label": "python",
+      "panel": "code1",
+      "role": "anchor",
+      "sha256": "724d5b467cbde6c8ff3cf6853bfc1f6a87401d4b91e0618c4faa310255622467",
+      "source": "sqlalchemy.tar.gz",
+      "windows": 22849
+    },
+    {
+      "excluded": 68,
+      "file": "code1-python-base-django.tar.gz.bin",
+      "group_digest": "9168802f8a5219fb32e08dfdc0f93a805222c10a6ace26273f1ea1cdaf9da592",
+      "groups": 313,
+      "label": "python",
+      "panel": "code1",
+      "role": "base",
+      "sha256": "d9598cb0d8c9372c1f5711722a38a166c7e68b195486d117f1139e4d13fdfad1",
+      "source": "django.tar.gz",
+      "windows": 14101
+    },
+    {
+      "excluded": 37,
+      "file": "code1-python-base-sqlalchemy.tar.gz.bin",
+      "group_digest": "1aa37f3fa36b5a831cebb53a68a2dfcba5d25cc4bb0e8f06251fc499d223b41b",
+      "groups": 111,
+      "label": "python",
+      "panel": "code1",
+      "role": "base",
+      "sha256": "a1297dd0700cafa62602c8d29a6c8765a2848d7411ebd3a6e5a6a753e00ddace",
+      "source": "sqlalchemy.tar.gz",
+      "windows": 20027
+    },
+    {
+      "excluded": 2,
+      "file": "code1-python-test-werkzeug.tar.gz.bin",
+      "group_digest": "0ba44cbc7fcb26712b9764b6d65902200c9db8ac6c1de811b043fff846ff0fe5",
+      "groups": 49,
+      "label": "python",
+      "panel": "code1",
+      "role": "test",
+      "sha256": "e53bd7cc2d786434c66aa246cecbc05b470411c345787c48f8322bd6276d9311",
+      "source": "werkzeug.tar.gz",
+      "windows": 4081
+    },
+    {
+      "excluded": 15,
+      "file": "code2-cpp-anchor-grpc.tar.gz.bin",
+      "group_digest": "9a4759ac6e0143e02e9775287b700d54b3c0792bcf8eff8ce37d4b9a41dff097",
+      "groups": 266,
+      "label": "cpp",
+      "panel": "code2",
+      "role": "anchor",
+      "sha256": "89886136670dac1af354b6276dee4a7ed4518003a79566592b2e03e7a350fb72",
+      "source": "grpc.tar.gz",
+      "windows": 16896
+    },
+    {
+      "excluded": 2,
+      "file": "code2-cpp-anchor-libzmq.tar.gz.bin",
+      "group_digest": "c0c62ab010494fac0ea9cd0bd9de31d3912e82bc21c5168cb060f8ec1de23164",
+      "groups": 53,
+      "label": "cpp",
+      "panel": "code2",
+      "role": "anchor",
+      "sha256": "ecda80c4c7b8c00559b5ba8e8d9b9c5e8872bf78fb111e2cc800b28dfccf010d",
+      "source": "libzmq.tar.gz",
+      "windows": 2825
+    },
+    {
+      "excluded": 21,
+      "file": "code2-cpp-base-grpc.tar.gz.bin",
+      "group_digest": "b7f11c739b6b3e4f7559652c00c33422ffec968026a5c760c52faa6485594bc6",
+      "groups": 275,
+      "label": "cpp",
+      "panel": "code2",
+      "role": "base",
+      "sha256": "b764d4aa2111b5233b2ef98078c88f7f619531cbfdf7bd2452a7334574b19f5d",
+      "source": "grpc.tar.gz",
+      "windows": 20058
+    },
+    {
+      "excluded": 6,
+      "file": "code2-cpp-base-libzmq.tar.gz.bin",
+      "group_digest": "c8e2cb28b3db3f0d8ef539babeffa3931aeaeeba3573352bccb49012f9bbe2e6",
+      "groups": 64,
+      "label": "cpp",
+      "panel": "code2",
+      "role": "base",
+      "sha256": "3ace5e4603497fd6ef8d3f1f392b4a7651a4a37b41424bfe859073d50a6ef8b5",
+      "source": "libzmq.tar.gz",
+      "windows": 3402
+    },
+    {
+      "excluded": 0,
+      "file": "code2-cpp-test-re2.tar.gz.bin",
+      "group_digest": "1632d4de4e22e3c1faf871b00b1ca1d6c03418b4e35548b5ca66120d7dfe53fd",
+      "groups": 17,
+      "label": "cpp",
+      "panel": "code2",
+      "role": "test",
+      "sha256": "db2337cf328e034bff9cb91100cdc1428ac005c930a3de09c56fd24f8f1e65b5",
+      "source": "re2.tar.gz",
+      "windows": 2816
+    },
+    {
+      "excluded": 21,
+      "file": "code2-java-anchor-commons-io.tar.gz.bin",
+      "group_digest": "4da9b96daec4055febbfe7fcfba8772e7c2f151e04509bef4494c628273275d8",
+      "groups": 105,
+      "label": "java",
+      "panel": "code2",
+      "role": "anchor",
+      "sha256": "28499ab116feb75978dbf5a1f7aa62b9eaf02f4d961f43e1b6e4d72449a0f991",
+      "source": "commons-io.tar.gz",
+      "windows": 4284
+    },
+    {
+      "excluded": 584,
+      "file": "code2-java-anchor-spring-framework.tar.gz.bin",
+      "group_digest": "1c5bc7d1c6be4250e47eed34c51f7bebb956e80aba86713bb85036f0ebefba8e",
+      "groups": 2215,
+      "label": "java",
+      "panel": "code2",
+      "role": "anchor",
+      "sha256": "99177df5520f086cec9cf735dc0508ba1e5017f7c9d87b1429795777674d2dae",
+      "source": "spring-framework.tar.gz",
+      "windows": 74986
+    },
+    {
+      "excluded": 32,
+      "file": "code2-java-base-commons-io.tar.gz.bin",
+      "group_digest": "90e83375fd39e2a825a985b4e9aab902fafd5a6f4b88606bfe92b0f131e15381",
+      "groups": 129,
+      "label": "java",
+      "panel": "code2",
+      "role": "base",
+      "sha256": "275420b6d8efe018ebe4f13ffe87f2a4f2d63e184be65aa2c08ffd8afc97ec12",
+      "source": "commons-io.tar.gz",
+      "windows": 6755
+    },
+    {
+      "excluded": 542,
+      "file": "code2-java-base-spring-framework.tar.gz.bin",
+      "group_digest": "9ca5322fae8adb846fe77e5efdcc8c1d7e3e3f87342993041d42cc531d97d03c",
+      "groups": 2288,
+      "label": "java",
+      "panel": "code2",
+      "role": "base",
+      "sha256": "36c91282dd059f7110ef8ab1fb520b186c9f3db3ed95e3524f5f9ea73662841a",
+      "source": "spring-framework.tar.gz",
+      "windows": 85914
+    },
+    {
+      "excluded": 12,
+      "file": "code2-java-test-gson.tar.gz.bin",
+      "group_digest": "adf7a778b1adecffab3a54a8dbd10eb8061ac976cfe3fac0d96ce8b18694ea62",
+      "groups": 78,
+      "label": "java",
+      "panel": "code2",
+      "role": "test",
+      "sha256": "48a75e78343871011b505aff098553ba8ff4c40093115fb9bdd9c55208b4aa48",
+      "source": "gson.tar.gz",
+      "windows": 4150
+    },
+    {
+      "excluded": 13,
+      "file": "code2-python-anchor-pandas.tar.gz.bin",
+      "group_digest": "7371292e5d082ad8167be96379d241e35dc2b25be9cb59cb165156d9fbf4241f",
+      "groups": 152,
+      "label": "python",
+      "panel": "code2",
+      "role": "anchor",
+      "sha256": "3d5f04990546bdc58dc1bbf7be5abb35e5b27579c5299f1dfeaf54650ecaa202",
+      "source": "pandas.tar.gz",
+      "windows": 28035
+    },
+    {
+      "excluded": 85,
+      "file": "code2-python-anchor-scikit-learn.tar.gz.bin",
+      "group_digest": "03faba3504305ba10348f2411ecd4489406f1e8e42a3928946d0619f67eb80ab",
+      "groups": 121,
+      "label": "python",
+      "panel": "code2",
+      "role": "anchor",
+      "sha256": "4af25e010edd71d58a30e226a016cf17073c74f7122325770246d0556a16e533",
+      "source": "scikit-learn.tar.gz",
+      "windows": 18958
+    },
+    {
+      "excluded": 10,
+      "file": "code2-python-base-pandas.tar.gz.bin",
+      "group_digest": "70164af100c2f1a931723e615ecc478c693f66f1dbda0e5635dac07989e24994",
+      "groups": 119,
+      "label": "python",
+      "panel": "code2",
+      "role": "base",
+      "sha256": "dafd714b300791dda63431d053a5520bbebd20df1d8af78386d41b4ea942e4c1",
+      "source": "pandas.tar.gz",
+      "windows": 16258
+    },
+    {
+      "excluded": 91,
+      "file": "code2-python-base-scikit-learn.tar.gz.bin",
+      "group_digest": "e973bafa69074da014859f7e45bea340cc6efea5dbbb6b86cba7d35427ea857f",
+      "groups": 128,
+      "label": "python",
+      "panel": "code2",
+      "role": "base",
+      "sha256": "495d79704973402c310da92bdc341fbbdb0b85c7685573015654acdbfbd1debf",
+      "source": "scikit-learn.tar.gz",
+      "windows": 21877
+    },
+    {
+      "excluded": 31,
+      "file": "code2-python-test-numpy.tar.gz.bin",
+      "group_digest": "62e1bfdc23395ca5d5670bf69fc75a9b681ea0fe148222642b436e409748599e",
+      "groups": 208,
+      "label": "python",
+      "panel": "code2",
+      "role": "test",
+      "sha256": "92dfd2307c6969a5092d11c52f05743795a711adbd8b69af739e86a6284fa492",
+      "source": "numpy.tar.gz",
+      "windows": 25984
+    },
+    {
+      "excluded": 1,
+      "file": "lang1-es-anchor-es.zip.bin",
+      "group_digest": "363efcdb338cee417d1fb34b635220f846c8f5100d6676ddb7bd3a379934be1a",
+      "groups": 22,
+      "label": "es",
+      "panel": "lang1",
+      "role": "anchor",
+      "sha256": "a51f985cfc4086d79b4cd5920175b088b57d9014bd4a3b8444cf0f326a41a3d7",
+      "source": "es.zip",
+      "windows": 10663
+    },
+    {
+      "excluded": 1,
+      "file": "lang1-es-base-es.zip.bin",
+      "group_digest": "4b7a1e13514d35d770271e0b1a53b0d3270c0baad393b56628be1f7809a20a09",
+      "groups": 24,
+      "label": "es",
+      "panel": "lang1",
+      "role": "base",
+      "sha256": "13b5b02f20df2f36ae9732dbffeeaa0e7830d6f578b16def95bd22df3c2d9bbb",
+      "source": "es.zip",
+      "windows": 12187
+    },
+    {
+      "excluded": 1,
+      "file": "lang1-es-test-es.zip.bin",
+      "group_digest": "e2229a336c94ac8e7ca2f7acb6010fc615a71cb5f234a5975cd99e99eea7d784",
+      "groups": 22,
+      "label": "es",
+      "panel": "lang1",
+      "role": "test",
+      "sha256": "e50061bdc43af20433b2ce750bbf386a2a3be853ca6bad2339437b7f067877a6",
+      "source": "es.zip",
+      "windows": 10466
+    },
+    {
+      "excluded": 0,
+      "file": "lang1-it-anchor-it.zip.bin",
+      "group_digest": "98634ec2bd54e4536205d729dd919a753f2d34ac5748b5476284f57be3489e0d",
+      "groups": 23,
+      "label": "it",
+      "panel": "lang1",
+      "role": "anchor",
+      "sha256": "7d75cd7cd6992b3e3f029610bab7ef68db28a80985c5d2fb253d1ebfce6e0afb",
+      "source": "it.zip",
+      "windows": 10641
+    },
+    {
+      "excluded": 1,
+      "file": "lang1-it-base-it.zip.bin",
+      "group_digest": "4b7a1e13514d35d770271e0b1a53b0d3270c0baad393b56628be1f7809a20a09",
+      "groups": 24,
+      "label": "it",
+      "panel": "lang1",
+      "role": "base",
+      "sha256": "4b1e31d621f6f8f72fa9e425c2a74beea638be9b6342f541f39e96cdb6511e9f",
+      "source": "it.zip",
+      "windows": 12198
+    },
+    {
+      "excluded": 0,
+      "file": "lang1-it-test-it.zip.bin",
+      "group_digest": "384b5ea5c299dcd773ef69d9f370d17c08d88dd298100654c4b7fd4339faa905",
+      "groups": 23,
+      "label": "it",
+      "panel": "lang1",
+      "role": "test",
+      "sha256": "221000741dabec2a1438c6ba80a351bdcf87b1bb39fa91fbf1b59a0c3a5f8d9b",
+      "source": "it.zip",
+      "windows": 10471
+    },
+    {
+      "excluded": 1,
+      "file": "lang1-pt-anchor-pt.zip.bin",
+      "group_digest": "0d242e2b617e950443c8fba3b2b53a6eb642895e2bc80c258fca9e6cbd022ee7",
+      "groups": 21,
+      "label": "pt",
+      "panel": "lang1",
+      "role": "anchor",
+      "sha256": "af2f415f767d7c575d504cbc9c295e83893f01b45bca8ed1b2927f2672561daa",
+      "source": "pt.zip",
+      "windows": 10648
+    },
+    {
+      "excluded": 1,
+      "file": "lang1-pt-base-pt.zip.bin",
+      "group_digest": "35e43cccf895aa12c8892c32198e2cb34baf1869fe6becc58973ad4fff91fa30",
+      "groups": 23,
+      "label": "pt",
+      "panel": "lang1",
+      "role": "base",
+      "sha256": "404dd7884c0efcb37ec10ba95ae502f84cffd4bb3012367d779494271ca42bc2",
+      "source": "pt.zip",
+      "windows": 11665
+    },
+    {
+      "excluded": 0,
+      "file": "lang1-pt-test-pt.zip.bin",
+      "group_digest": "e2229a336c94ac8e7ca2f7acb6010fc615a71cb5f234a5975cd99e99eea7d784",
+      "groups": 22,
+      "label": "pt",
+      "panel": "lang1",
+      "role": "test",
+      "sha256": "b3260fef0f62b414352e57b5e498a8ac6c9faac61dea734e5eadef97f06d1844",
+      "source": "pt.zip",
+      "windows": 10480
+    },
+    {
+      "excluded": 1,
+      "file": "lang2-fi-anchor-fi.zip.bin",
+      "group_digest": "ed6abb0b4a94d3642461c5be73e09289ebf2011cb1c8217f8d02ec95e8f5a09e",
+      "groups": 23,
+      "label": "fi",
+      "panel": "lang2",
+      "role": "anchor",
+      "sha256": "91cb3a135a14ed0a2d49cf80210ab1a5c4012d38e7dd57b2630796d7acaea874",
+      "source": "fi.zip",
+      "windows": 10611
+    },
+    {
+      "excluded": 2,
+      "file": "lang2-fi-base-fi.zip.bin",
+      "group_digest": "b68a7ed00042ed3d0b23b5dfa7d634b84222fae7dcde91db38c4afdaa22c2d66",
+      "groups": 23,
+      "label": "fi",
+      "panel": "lang2",
+      "role": "base",
+      "sha256": "f0c3f016073bab8f2932d697d8d73e77074daac6a2e042a08eaf32d3dd1f9300",
+      "source": "fi.zip",
+      "windows": 9787
+    },
+    {
+      "excluded": 1,
+      "file": "lang2-fi-test-fi.zip.bin",
+      "group_digest": "2aae85695b9b3db6ac9b2da8971eb3554ad433d96d28ccef997569cc94e90a16",
+      "groups": 24,
+      "label": "fi",
+      "panel": "lang2",
+      "role": "test",
+      "sha256": "e524e8c8ad5c30fe2d74d1b4d1a423b62b70d09e7ee14b997f3cd9cc1130a02c",
+      "source": "fi.zip",
+      "windows": 11371
+    },
+    {
+      "excluded": 0,
+      "file": "lang2-nl-anchor-nl.zip.bin",
+      "group_digest": "7d0eea48181c8ba82bb731263791be83b2a8de537e44ba00ee9ddd5614ccb2b2",
+      "groups": 24,
+      "label": "nl",
+      "panel": "lang2",
+      "role": "anchor",
+      "sha256": "cf65dfd2cda02511047c43ee50f09e83cd6e83cdf073c675065495d4d81888bc",
+      "source": "nl.zip",
+      "windows": 10066
+    },
+    {
+      "excluded": 1,
+      "file": "lang2-nl-base-nl.zip.bin",
+      "group_digest": "66459bf749fb557ec5bd7cc96f7a98d4072a3d4ec1cc8f4589bd19cc9b82da95",
+      "groups": 22,
+      "label": "nl",
+      "panel": "lang2",
+      "role": "base",
+      "sha256": "eb84977f94233d36282500741d34933ed57f9d06c175286e64ff454c9d4bdcad",
+      "source": "nl.zip",
+      "windows": 9681
+    },
+    {
+      "excluded": 7,
+      "file": "lang2-nl-test-nl.zip.bin",
+      "group_digest": "2aae85695b9b3db6ac9b2da8971eb3554ad433d96d28ccef997569cc94e90a16",
+      "groups": 24,
+      "label": "nl",
+      "panel": "lang2",
+      "role": "test",
+      "sha256": "3ce15cfb46a68764f114ea35ad425ae85d8f6831e431b47a827b61f00d29fdd5",
+      "source": "nl.zip",
+      "windows": 11395
+    },
+    {
+      "excluded": 1,
+      "file": "lang2-sv-anchor-sv.zip.bin",
+      "group_digest": "7d0eea48181c8ba82bb731263791be83b2a8de537e44ba00ee9ddd5614ccb2b2",
+      "groups": 24,
+      "label": "sv",
+      "panel": "lang2",
+      "role": "anchor",
+      "sha256": "9986b774a9d53650f7e59a7fec8cef349c292afc2dede9d8484c5374c9e9585f",
+      "source": "sv.zip",
+      "windows": 10489
+    },
+    {
+      "excluded": 1,
+      "file": "lang2-sv-base-sv.zip.bin",
+      "group_digest": "80eed70ca4da8d298554b534fdbabfabda5b2bc4d4f208469fee15c595635d6e",
+      "groups": 22,
+      "label": "sv",
+      "panel": "lang2",
+      "role": "base",
+      "sha256": "f1db8c4851a6a4db8e9bf87a0b26f90d302e674e6bb9aa8d4dc543b1b5822ef6",
+      "source": "sv.zip",
+      "windows": 10114
+    },
+    {
+      "excluded": 5,
+      "file": "lang2-sv-test-sv.zip.bin",
+      "group_digest": "2aae85695b9b3db6ac9b2da8971eb3554ad433d96d28ccef997569cc94e90a16",
+      "groups": 24,
+      "label": "sv",
+      "panel": "lang2",
+      "role": "test",
+      "sha256": "ec9c9dd63295bcc330dc72a55534fa1594f1c2494c6f639d34635f1399867373",
+      "source": "sv.zip",
+      "windows": 11343
+    }
+  ],
+  "days": {
+    "00-03-15": [
+      "lang1",
+      "anchor"
+    ],
+    "00-03-30": [
+      "lang1",
+      "base"
+    ],
+    "00-04-10": [
+      "lang2",
+      "anchor"
+    ],
+    "00-05-19": [
+      "lang2",
+      "anchor"
+    ],
+    "00-07-07": [
+      "lang2",
+      "base"
+    ],
+    "00-10-25": [
+      "lang1",
+      "anchor"
+    ],
+    "00-11-17": [
+      "lang1",
+      "base"
+    ],
+    "00-12-12": [
+      "lang1",
+      "base"
+    ],
+    "00-12-15": [
+      "lang1",
+      "anchor"
+    ],
+    "01-01-15": [
+      "lang1",
+      "anchor"
+    ],
+    "01-02-01": [
+      "lang2",
+      "test"
+    ],
+    "01-02-14": [
+      "lang2",
+      "base"
+    ],
+    "01-03-01": [
+      "lang1",
+      "test"
+    ],
+    "01-03-15": [
+      "lang1",
+      "anchor"
+    ],
+    "01-04-04": [
+      "lang2",
+      "anchor"
+    ],
+    "01-05-02": [
+      "lang1",
+      "base"
+    ],
+    "01-05-03": [
+      "lang1",
+      "test"
+    ],
+    "01-05-14": [
+      "lang1",
+      "base"
+    ],
+    "01-05-17": [
+      "lang1",
+      "base"
+    ],
+    "01-09-05": [
+      "lang1",
+      "test"
+    ],
+    "01-11-28": [
+      "lang2",
+      "anchor"
+    ],
+    "01-12-11": [
+      "lang2",
+      "test"
+    ],
+    "02-02-04": [
+      "lang2",
+      "base"
+    ],
+    "02-04-09": [
+      "lang1",
+      "base"
+    ],
+    "02-06-13": [
+      "lang1",
+      "base"
+    ],
+    "02-09-04": [
+      "lang1",
+      "test"
+    ],
+    "02-10-22": [
+      "lang1",
+      "base"
+    ],
+    "02-12-18": [
+      "lang1",
+      "test"
+    ],
+    "02-12-19": [
+      "lang1",
+      "test"
+    ],
+    "03-01-13": [
+      "lang1",
+      "test"
+    ],
+    "03-04-10": [
+      "lang1",
+      "test"
+    ],
+    "03-06-18": [
+      "lang2",
+      "anchor"
+    ],
+    "03-09-01": [
+      "lang1",
+      "anchor"
+    ],
+    "03-09-22": [
+      "lang2",
+      "base"
+    ],
+    "03-12-18": [
+      "lang2",
+      "anchor"
+    ],
+    "04-01-12": [
+      "lang1",
+      "anchor"
+    ],
+    "04-01-14": [
+      "lang1",
+      "base"
+    ],
+    "04-01-29": [
+      "lang1",
+      "base"
+    ],
+    "04-03-11": [
+      "lang1",
+      "base"
+    ],
+    "04-03-29": [
+      "lang2",
+      "test"
+    ],
+    "04-03-31": [
+      "lang2",
+      "test"
+    ],
+    "04-04-19": [
+      "lang2",
+      "test"
+    ],
+    "04-10-27": [
+      "lang1",
+      "test"
+    ],
+    "04-12-14": [
+      "lang1",
+      "anchor"
+    ],
+    "05-04-11": [
+      "lang1",
+      "anchor"
+    ],
+    "05-06-08": [
+      "lang1",
+      "anchor"
+    ],
+    "05-07-07": [
+      "lang1",
+      "test"
+    ],
+    "05-09-27": [
+      "lang2",
+      "test"
+    ],
+    "05-10-24": [
+      "lang1",
+      "anchor"
+    ],
+    "05-12-12": [
+      "lang2",
+      "base"
+    ],
+    "06-04-04": [
+      "lang1",
+      "test"
+    ],
+    "06-07-04": [
+      "lang2",
+      "base"
+    ],
+    "06-09-05": [
+      "lang2",
+      "base"
+    ],
+    "06-09-27": [
+      "lang2",
+      "anchor"
+    ],
+    "06-10-11": [
+      "lang2",
+      "anchor"
+    ],
+    "06-10-25": [
+      "lang2",
+      "base"
+    ],
+    "06-12-12": [
+      "lang1",
+      "test"
+    ],
+    "06-12-18": [
+      "lang2",
+      "anchor"
+    ],
+    "07-01-16": [
+      "lang1",
+      "test"
+    ],
+    "07-03-14": [
+      "lang2",
+      "test"
+    ],
+    "07-09-25": [
+      "lang2",
+      "anchor"
+    ],
+    "07-10-10": [
+      "lang2",
+      "test"
+    ],
+    "07-10-22": [
+      "lang1",
+      "test"
+    ],
+    "07-11-13": [
+      "lang2",
+      "base"
+    ],
+    "07-11-14": [
+      "lang1",
+      "test"
+    ],
+    "07-12-10": [
+      "lang1",
+      "test"
+    ],
+    "07-12-18": [
+      "lang1",
+      "anchor"
+    ],
+    "08-01-23": [
+      "lang1",
+      "base"
+    ],
+    "08-02-20": [
+      "lang2",
+      "test"
+    ],
+    "08-03-12": [
+      "lang2",
+      "test"
+    ],
+    "08-05-22": [
+      "lang1",
+      "anchor"
+    ],
+    "08-06-04": [
+      "lang2",
+      "anchor"
+    ],
+    "08-06-05": [
+      "lang1",
+      "anchor"
+    ],
+    "08-07-10": [
+      "lang2",
+      "test"
+    ],
+    "08-09-02": [
+      "lang1",
+      "test"
+    ],
+    "08-10-08": [
+      "lang2",
+      "test"
+    ],
+    "08-10-21": [
+      "lang1",
+      "anchor"
+    ],
+    "08-12-17": [
+      "lang1",
+      "base"
+    ],
+    "09-01-13": [
+      "lang1",
+      "base"
+    ],
+    "09-03-11": [
+      "lang1",
+      "anchor"
+    ],
+    "09-03-26": [
+      "lang2",
+      "base"
+    ],
+    "09-09-15": [
+      "lang2",
+      "anchor"
+    ],
+    "09-11-11": [
+      "lang2",
+      "test"
+    ],
+    "09-11-25": [
+      "lang1",
+      "anchor"
+    ],
+    "09-12-14": [
+      "lang1",
+      "anchor"
+    ],
+    "09-12-17": [
+      "lang1",
+      "anchor"
+    ],
+    "10-01-18": [
+      "lang2",
+      "test"
+    ],
+    "10-01-21": [
+      "lang2",
+      "base"
+    ],
+    "10-02-11": [
+      "lang2",
+      "test"
+    ],
+    "10-02-24": [
+      "lang2",
+      "base"
+    ],
+    "10-02-25": [
+      "lang2",
+      "test"
+    ],
+    "10-04-07": [
+      "lang1",
+      "base"
+    ],
+    "10-04-21": [
+      "lang2",
+      "anchor"
+    ],
+    "10-05-18": [
+      "lang2",
+      "base"
+    ],
+    "10-06-16": [
+      "lang2",
+      "base"
+    ],
+    "10-06-17": [
+      "lang2",
+      "test"
+    ],
+    "10-09-08": [
+      "lang1",
+      "anchor"
+    ],
+    "10-09-21": [
+      "lang2",
+      "base"
+    ],
+    "10-10-19": [
+      "lang2",
+      "test"
+    ],
+    "10-11-10": [
+      "lang1",
+      "anchor"
+    ],
+    "10-11-25": [
+      "lang1",
+      "base"
+    ],
+    "10-12-14": [
+      "lang1",
+      "base"
+    ],
+    "11-06-23": [
+      "lang1",
+      "base"
+    ],
+    "11-07-06": [
+      "lang1",
+      "anchor"
+    ],
+    "11-07-07": [
+      "lang2",
+      "anchor"
+    ],
+    "11-09-15": [
+      "lang2",
+      "base"
+    ],
+    "11-10-26": [
+      "lang2",
+      "anchor"
+    ],
+    "11-10-27": [
+      "lang2",
+      "base"
+    ],
+    "12-01-16": [
+      "lang1",
+      "anchor"
+    ],
+    "12-03-28": [
+      "lang2",
+      "anchor"
+    ],
+    "12-05-24": [
+      "lang1",
+      "test"
+    ],
+    "12-06-11": [
+      "lang1",
+      "test"
+    ],
+    "12-06-12": [
+      "lang1",
+      "test"
+    ],
+    "97-02-19": [
+      "lang1",
+      "test"
+    ],
+    "97-03-11": [
+      "lang2",
+      "base"
+    ],
+    "97-03-12": [
+      "lang1",
+      "test"
+    ],
+    "97-03-13": [
+      "lang2",
+      "anchor"
+    ],
+    "97-05-13": [
+      "lang2",
+      "base"
+    ],
+    "97-06-10": [
+      "lang1",
+      "test"
+    ],
+    "97-06-26": [
+      "lang2",
+      "anchor"
+    ],
+    "97-09-17": [
+      "lang2",
+      "test"
+    ],
+    "97-11-20": [
+      "lang2",
+      "test"
+    ],
+    "97-12-16": [
+      "lang1",
+      "anchor"
+    ],
+    "98-01-13": [
+      "lang2",
+      "anchor"
+    ],
+    "98-01-14": [
+      "lang1",
+      "test"
+    ],
+    "98-02-16": [
+      "lang2",
+      "anchor"
+    ],
+    "98-02-17": [
+      "lang2",
+      "base"
+    ],
+    "98-03-09": [
+      "lang2",
+      "base"
+    ],
+    "98-04-29": [
+      "lang2",
+      "anchor"
+    ],
+    "98-05-12": [
+      "lang2",
+      "test"
+    ],
+    "98-05-28": [
+      "lang2",
+      "anchor"
+    ],
+    "98-07-13": [
+      "lang1",
+      "base"
+    ],
+    "98-07-16": [
+      "lang1",
+      "base"
+    ],
+    "98-07-17": [
+      "lang1",
+      "base"
+    ],
+    "98-11-04": [
+      "lang2",
+      "anchor"
+    ],
+    "98-11-19": [
+      "lang2",
+      "base"
+    ],
+    "98-12-18": [
+      "lang2",
+      "test"
+    ],
+    "99-01-13": [
+      "lang2",
+      "test"
+    ],
+    "99-02-11": [
+      "lang2",
+      "test"
+    ],
+    "99-07-22": [
+      "lang2",
+      "anchor"
+    ],
+    "99-09-17": [
+      "lang2",
+      "base"
+    ],
+    "99-11-16": [
+      "lang1",
+      "base"
+    ],
+    "99-11-18": [
+      "lang1",
+      "base"
+    ],
+    "99-11-19": [
+      "lang2",
+      "base"
+    ]
+  },
+  "shared_values": 1562
+}
