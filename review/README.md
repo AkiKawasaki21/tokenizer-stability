@@ -4,7 +4,7 @@ These exploratory analyses were designed after the original results were availab
 
 ## Reproduce the checks
 
-Run from the project root with the 11 verified files in `DATA_DIR`. Use the main README's fetch step if necessary. Run the four supplementary unit tests offline with `python3 -B -m unittest -v review.test_checks`. The scripts need the original `results/cells.csv`. The first two commands retrain the relevant tokenizers. The last command regenerates the two short LaTeX tables from the included summaries.
+Run from the project root with the 11 verified files in `DATA_DIR`. Use the [pilot guide](../PILOT.md) fetch step if necessary. Run the four supplementary unit tests offline with `python3 -B -m unittest -v review.test_checks`. The scripts need the original `results/cells.csv`. The first two commands retrain the relevant tokenizers. The last command regenerates the two short LaTeX tables from the included summaries.
 
 ```sh
 mkdir -p results/replay
@@ -26,4 +26,4 @@ python3 -B -m review.tables
 - **Stricter holdout.** Fields starting with `separate_` exclude all possible origins of the anchor, reference, placebo and shifted training windows, along with the original holdout windows. Draw 36 per category without replacement from the remaining eligible windows using seed + 2,000,000. Compare the same fitted policies. This changes evaluation coverage and can favor short files. The test still uses the original books, repository and treebanks.
 - **Use.** Literal absence is assessed on raw normalized windows. The emitted-output check counts a rule if its concatenated output never appears as a final encoded token in any holdout window. Such a rule can still build longer tokens. The difference is Guard5 minus Relaxed, except that BPT cost uses 100 × (1 − Guard5 BPT / Relaxed BPT). Percentages of absent bridge outputs are means of per-trial fractions. Output counts are per rule.
 
-The supplementary CSVs were regenerated twice on CPython 3.14.6 on macOS. All compared rows matched. The new-seed result checks sampling stability with the same training implementation and sources. Independent implementation and new-corpus replication remain open.
+The supplementary CSVs were regenerated twice on CPython 3.14.6 on macOS. All compared rows matched. The new-seed result checks sampling stability with the same training implementation and sources. The [separate replication](../README.md) adds new corpora and a second implementation.

@@ -1,4 +1,6 @@
-# Walk through one trial
+# Walk through a pilot trial
+
+This example uses the original 270-window design. The [replication guide](README.md) walks through the 2,700-window design and shows how to inspect a draw offline.
 
 A tokenizer learns which adjacent pieces to combine. In a language sample, a rule might form a common word. With the restriction on spaces lifted, a later rule can join parts of two words. A practical question is whether changing the sources of training text disrupts more rules than drawing fresh passages from the same sources.
 

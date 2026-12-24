@@ -125,7 +125,12 @@ def describe(rows):
                             mean_gap=f"{total('total_gap')/n:.6f}" if n else "",
                             contrast=f"{100*(total('bridge_score')-total('control_score'))/n:.6f}"
                             if n else ""))
-    return {"summary": table, "directions": by_pair, "matching": matched}
+    influence = []
+    for omit in ("lang", "code", "books", *PANELS):
+        sample = [x for (panel, _, _), group in directions.items()
+                  if not panel.startswith(omit) for x in group]
+        influence.append(dict(excluded=omit, trials=len(sample), mean=f"{mean(sample):.9f}"))
+    return {"summary": table, "directions": by_pair, "matching": matched, "influence": influence}
 
 
 def report(root):

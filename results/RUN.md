@@ -14,7 +14,7 @@ The two original full runs used the same hash-pinned public inputs, CPython 3.12
 | cells.csv SHA-256 | `cc3b829e205481bc590c34035b9b984a0298fe9b5c0142f533e12694eda4bb68` |
 | uw_public.csv SHA-256 | `619098af93c6b278f4362437d02a41873dd07d6d77a3d3423494359d645533e7` |
 
-The table/figure commands and DATA_DIR setup are in the [README](../README.md). To repeat the byte comparison from the project root after fetching inputs:
+The table/figure commands and DATA_DIR setup are in the [pilot guide](../PILOT.md). To repeat the byte comparison from the project root after fetching inputs:
 
 ```sh
 for h in 0 3276; do

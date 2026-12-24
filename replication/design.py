@@ -54,7 +54,11 @@ class Draw:
         k = n // 2
         order = [self.donor] + [i for i in range(3) if i != self.donor]
         blocks = [[r[5:] for r in self.selected[label, role]] for label in PANELS[self.panel].split()]
-        a = [x for i in order for x in blocks[i][:n]]
+        # A nested small donor keeps 45 rows outside the full 450-row removal.
+        # Starting the retained block on an odd index balances two interleaved banks.
+        donor = blocks[self.donor]
+        front = donor[:45] + donor[451:496] if small else donor[:n]
+        a = front + [x for i in order[1:] for x in blocks[i][:n]]
         p = blocks[self.donor][900:900+k] + a[k:]
         s = blocks[self.receiver][900:900+k] + a[k:]
         return a, p, s

@@ -1,69 +1,55 @@
-# How training mixtures affect two-stage byte-pair encoding
+# Training mixtures and the stability of two-stage BPE
 
-**How much does a tokenizer change when we change where the text comes from?** Even a fresh sample with unchanged source proportions displaced about a quarter of the final 256 merge rules. We measured how much more changed when the replacement came from a different source.
+**How many tokenizer rules change just because we sampled different text?** In 360 paired trials, replacing one-sixth of the training windows with fresh text from the same source displaced **16.56%** of continuation rules. Switching sources displaced **26.62%**. The difference was **10.05 percentage points** (conditional 95% Monte Carlo interval **9.91–10.20**).
 
-[Read the working paper](paper/main.pdf) · [Walk through one trial](EXPLAINER.md) · [Review the additional tests](review/README.md) · [Data and credits](SOURCES.md) · [Related work](RELATED_WORK.md)
+[Read the seven-page working paper](paper/main.pdf) · [Inspect the study plan](replication/PLAN.md) · [Reproduce the results](replication/README.md) · [See all trial records](results/replication/trials.csv)
 
-## Main result
+![Mean excess displacement ranged from 3.65 and 4.42 points in books to 13.28 and 16.76 points in parliamentary text. Code panels measured 10.23 and 11.98 points.](results/replication/primary.png)
 
-We trained a compact, SuperBPE-style byte-pair tokenizer. Each trial used a fixed 1,024-rule prefix trained on a separate balanced sample. We replaced the same 45 of 270 second-stage windows in two ways, retaining the donor source or switching to another source. Each window held 128 normalized bytes. The continuation could learn merges across spaces.
+## Try one comparison
 
-| Source pool | Same source | Different source | Extra displacement | New seeds |
-|---|---:|---:|---:|---:|
-| English, German and French treebanks | 23.89% | 33.93% | 10.03 ± 0.71 pp | 10.67 ± 0.70 pp |
-| C++, Java and Python in Protocol Buffers | 24.62% | 31.48% | 6.86 ± 0.89 pp | 6.17 ± 0.81 pp |
-| Three English book editions | 23.70% | 27.68% | 3.97 ± 0.61 pp | 4.26 ± 0.75 pp |
+Run these commands from the repository root with Python 3.12. They use the included measurements and require no packages or downloads.
 
-The first two percentages are fractions of the 256 reference continuation rules that disappeared. Differences use unrounded values. Each estimate averages 60 paired trials per pool, ten in each direction. The ± values are nominal 95% Monte Carlo half-widths conditional on the pools. The [original estimates](results/table2.csv) and [additional seeds](review/checks.csv) use the same inputs and implementation. Results for new repositories, works and languages remain unknown.
+```sh
+python3 -m replication.example
+python3 -m replication.example --panel books1 --draw 43
+python3 -m replication.verify
+```
+
+The first draw switches from Spanish to Italian. Of 1,024 reference rules, the same-source control retained 877 and the switch retained 700. That gives 100 × (877 − 700) / 1,024 = **17.29 points**. The second command shows the one negative draw, **−1.27 points**. All [36 direction means](results/replication/directions.csv) were positive.
+
+## Experimental design
+
+Each trial trains 4,096 byte-pair encoding rules on a separate, balanced anchor sample. We freeze those rules, then train three continuations of 1,024 rules each. Only the source of the 450 replacement windows differs between the control and the switch. Every window has 128 normalized bytes.
+
+| Continuation | Donor | Receiver | Third source |
+|---|---:|---:|---:|
+| Reference | 900 | 900 | 900 |
+| Same-source control | 450 retained + 450 fresh | 900 | 900 |
+| Source switch | 450 retained | 900 retained + 450 fresh | 900 |
+
+The six panels use six Europarl languages, 18 software repositories and 24 books. We separated whole sitting dates, files and works before windowing and reserved six whole projects for code evaluation. The [inventory](results/replication/inventory.json) contains **880,291 eligible windows** across all roles. Each model uses a sample from these pools. A draw can reuse windows from earlier draws.
 
 ## What changes the interpretation
 
-- **Changing sources and allowing spaces are different comparisons.** Under a fixed prefix, allowing cross-space merges changed the mean excess by +0.96, +0.56 and −0.70 points. When both stages retrained, a rule could move into the prefix. Crediting it there changed two of the three policy rankings by point estimate. [Policy comparison](results/table4.csv) · [Stage movement](review/joint.csv)
-- **A five-window threshold reduced missing cross-space outputs.** Mean losses in held-out bytes per token were 0.006%, 0.027% and 0.144%. The first two intervals include zero. A stricter holdout still showed fewer missing cross-space outputs. The threshold did not consistently reduce the number of outputs never emitted across all 256 rules. [Usage checks](review/checks.csv)
-- **The public UW comparison is descriptive.** The t180k file has 14,136 merge outputs containing the ASCII-letter, encoded-space, ASCII-letter pattern. Its first 140,252 serialized rules agree with BPE in order. The [audit](results/uw_public.csv) cannot reveal a hidden mixture. This study evaluates a simplified trainer and makes no claims about privacy protection or downstream model quality.
+- **Usage matters.** Weighting reference rules by their final-token frequency on held-out text lowered excess to **6.47 points**. The unweighted result counts each rule once.
+- **The training protocol matters.** On 72 exploratory trials, changing the prefix increased excess by 1.97 points with disjoint stages and reduced it by 3.32 points with five-sixths data reuse. [Interaction figure](results/replication/factorial.pdf)
+- **A vocabulary filter has costs.** With 4,096 continuation slots, a five-window support requirement reduced the share of missing cross-space strings by 15.54 points. Across all slots, an average of 84 more outputs went unused on the test sample. [Full estimates](results/replication/summary.csv)
+- **The matched comparison was inconclusive.** Only 8.26% of eligible cross-space rules had a qualifying match. No panel reached the planned 50% threshold for interpretation. [Matching coverage](results/replication/matching.csv)
 
-## Check the included results offline
+The intervals describe repeated draws from fixed pools. Source choice affects the magnitude. These experiments measure a response to a known change, with no claim of recovering hidden training data, protecting privacy or improving a language model.
 
-Run the following commands from the project root using Python 3.10 or later. No installation is required. The verifier checks aggregate consistency, including nine original tables. It only checks PDF headers for the three figures.
+## Implementation and verification
 
-```sh
-python3 -B -m unittest discover -s tests -v
-python3 -B -m unittest -v review.test_checks
-python3 -B -m superword_leak verify
-```
+A [C++17 trainer](replication/engine.cpp) maintains occurrence lists and replays merges in rank order. A [Python reference](superword_leak/bpe.py) retrained all 3,240 main continuations. Ordered-list digests, retention counts and test token totals agreed. The engines share the preprocessing and sample assignments. A second complete run reproduced all 1,944 paired condition rows byte for byte. [Run record](results/replication/RUN.md)
 
-## Reproduce the experiment
-
-The [manifest](superword_leak/sources.json) specifies 11 public inputs totaling 125,669,412 bytes. Only the package's fetch command accesses the network. It checks file sizes and SHA-256 and refuses to overwrite an unverified file. If an upstream file changes, use a byte-identical archived copy. No model weights or corpus text are bundled. The trainer uses the Python standard library.
-
-```sh
-export DATA_DIR="$PWD/data"
-python3 -B -m superword_leak fetch
-python3 -B -m superword_leak --out results/replay study
-python3 -B -m superword_leak --out results/replay audit
-cmp results/cells.csv results/replay/cells.csv
-cmp results/uw_public.csv results/replay/uw_public.csv
-```
-
-For a shorter run, `python3 -B -m superword_leak smoke` uses one seed per suite. To regenerate the nine original tables and three figures in the replay directory, install Matplotlib in a virtual environment.
-
-```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install 'matplotlib==3.10.8'
-.venv/bin/python -B -m superword_leak --out results/replay report
-python3 -B -m superword_leak --out results/replay verify
-```
-
-To regenerate a single original table or figure, replace `report` with `table 2` or `figure 1` and choose the relevant number. The [supplement](review/README.md) gives separate commands for Tables 10 and 11 and their underlying checks. Build the included paper from its source with `(cd paper && tectonic main.tex)` using Tectonic 0.17.0. Installing dependencies and building TeX for the first time may require network access.
-
-## Research artifacts
-
-| Resource | Contents |
+| Start here | Contents |
 |---|---|
-| [Data loader](superword_leak/data.py) and [trainer](superword_leak/bpe.py) | Hash checking, filtering, indexed pair counts, merge selection and encoding |
-| [Study](superword_leak/study.py) and [reports](superword_leak/report.py) | Paired sampling, six policies, rule comparisons and Monte Carlo intervals |
-| [Release audit](superword_leak/audit.py) | Structural counts from four public tokenizer files |
-| [Original trial rows](results/cells.csv), [protocol](results/protocol.json) and [run record](results/RUN.md) | 3 suites × 60 trials × 14 related conditions = 2,520 rows |
-| [Supplementary checks](review/README.md) | New seeds, overlap audit, alternative holdout, matching and survival across stages |
+| [Replication guide](replication/README.md) | Environment, commands, metrics and results dictionary |
+| [Source ledger](SOURCES.md) · [Manifest](replication/sources.json) | Input provenance, release tags, file sizes and digests |
+| [Plan](replication/PLAN.md) · [Changes](replication/DECISIONS.md) | Primary endpoint, sample design, budget exception and sampler correction |
+| [Analysis](replication/report.py) · [Verification](replication/verify.py) | Paired contrasts, uncertainty, integrity and figure checks |
+| [Pilot](PILOT.md) · [Pilot paper](paper/pilot.pdf) · [Supplement](review/README.md) | Earlier development experiments and public-tokenizer audit |
+| [Related research](RELATED_WORK.md) · [Citation](CITATION.cff) | Context and author information |
 
-This exploratory working paper uses a custom two-column layout. OpenAI tools assisted with literature searches, software, experiments, analysis, figures and writing.
+This is a working paper by Aleksa Vujosevic. OpenAI tools assisted with study design, literature review, software, execution, analysis, figures and writing. The repository contains code and aggregate measurements. Corpus text and learned merge strings are excluded.

@@ -1,0 +1,291 @@
+% Working paper using a custom two-column layout.
+\documentclass[11pt,a4paper,twocolumn]{article}
+\usepackage[a4paper,margin=2.5cm,columnsep=.6cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx,graphicx,amsmath,booktabs,microtype,caption,titlesec,natbib}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={How Training Mixtures Affect Two-Stage Byte-Pair Encoding},pdfauthor={Aleksa Vujosevic}}
+\titleformat{\section}{\fontsize{12}{14}\selectfont\bfseries}{\thesection}{.65em}{}
+\titleformat{\subsection}{\fontsize{11}{13}\selectfont\bfseries}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{12pt plus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 1pt}{4pt}
+\captionsetup{font=small,skip=5pt}
+\setlength{\parindent}{1em}
+\setlength{\bibsep}{5pt}
+\setlength{\tabcolsep}{3pt}
+\setlength{\textfloatsep}{12pt plus 3pt minus 2pt}
+\renewcommand{\topfraction}{.91}
+\renewcommand{\dbltopfraction}{.91}
+\renewcommand{\textfraction}{.06}
+\newcommand{\tabtight}{\small\setlength{\tabcolsep}{2.4pt}}
+\makeatletter
+\newcommand{\rtable}[1]{\@@input ../results/table#1.tex }
+\newcommand{\stable}[1]{\@@input ../review/table#1.tex }
+\makeatother
+\newcommand{\plot}[1]{\includegraphics[width=\linewidth]{../results/figure#1.pdf}}
+\newcommand{\ci}{\ensuremath{\pm}}
+\begin{document}
+\twocolumn[{\centering
+\vspace*{.25cm}
+{\fontsize{16}{19}\selectfont\bfseries How Training Mixtures Affect\\Two-Stage Byte-Pair Encoding\par}
+\vspace{12pt}
+{\fontsize{12}{14}\selectfont\bfseries Aleksa Vujosevic\par}
+{\fontsize{11}{13}\selectfont Working paper \enspace$\cdot$\enspace December 2026\par}
+\vspace{23pt}
+}]
+\begingroup\small\leftskip=.6cm\rightskip=.6cm
+{\centering\fontsize{12}{14}\selectfont\bfseries Abstract\par}\vspace{5pt}
+\noindent
+How much does changing the training mix alter a tokenizer beyond ordinary resampling? We trained two-stage byte-pair tokenizers on three small collections of sentences, code and book excerpts. We held the first 1,024 merge rules fixed and replaced 45 of 270 second-stage windows. In the language experiment, replacing them from the same source displaced 23.9\% of the 256 continuation rules. Switching sources displaced 33.9\%. The mean excess was 10.03 percentage points for languages, 6.86 for code and 3.97 for books. Allowing merges across spaces changed the estimated mean excess by less than one point in each suite. A five-window support requirement reduced the count of cross-space outputs absent from held-out text, with little change in mean bytes per token. It did not consistently improve overall rule stability or the use of the entire continuation vocabulary. These comparisons measure responses to known changes. They cannot establish which hidden mixture produced a tokenizer.\par
+\endgroup
+
+\section{Introduction}
+A tokenizer designer has a choice when a frequent sequence includes parts of two words separated by a space. Keeping the boundary means the sequence costs at least two tokens. Relaxing it can save a token, but may reserve a vocabulary slot for a phrase peculiar to one corpus. A change in the mix of corpora could then change which phrases receive that discount.
+
+Consider a training collection with equal parts English, French and German. A second collection might contain less English and more French. Even if it did not, sampling different English passages could still change the learned rules. The number of rules that differ between two runs cannot by itself distinguish these explanations. Our control replaces the same rows with fresh text from the original source.
+
+This distinction matters for privacy research. \citet{hayase} study the inverse problem of estimating source proportions from a tokenizer. \citet{liu} show that the boundaries imposed early in byte-pair encoding (BPE) need not constrain later merges. Together these papers raise a natural question about whether superword rules depend differently on training composition. Displacement alone can hide the direction of a shift. Two opposite shifts can produce the same amount of change.
+
+We study the forward question because the sources, amounts and counterfactual samples can all be specified exactly. We evaluate three comparisons. First, what changes when only the final training stage is allowed to span spaces? Second, are the rules producing multi-run strings unusually sensitive relative to nearby rules in the \emph{same} continuation? Third, can a training policy reduce the number of such outputs that do not recur in a fresh sample without sacrificing compression?
+
+Measuring whether a rule survives anywhere in a continuation gives a different impression from measuring whether it remains among the first rules of its kind (Figure~\ref{fig:match}). The estimated effect of relaxing boundaries also varies with the prefix training protocol (Tables~\ref{tab:frozen} and~\ref{tab:joint}). Both comparisons help explain why the definition of survival matters.
+
+\section{Related work}
+\subsection{What is measured?}
+\citet{zhang22} vary the balance of languages in tokenizer training and evaluate translation quality. \citet{reddy} vary corpus size and compare vocabulary overlap and the tokens emitted on evaluation text. We hold the byte budget fixed and compare changes in learned merge rules against a paired, same-source replacement.
+
+\citet{hayase} combine an ordered merge history with samples from candidate sources to estimate source proportions. Their controlled experiments split on whitespace and restrict digit merges. Other studies examine membership \citep{tong}, content prevalence \citep{zhang25} and token-level estimates for hidden corpora \citep{zhang26}. Our paired displacement measure cannot answer those inverse questions.
+
+\subsection{Where does the intervention act?}
+SuperBPE trains with a boundary restriction and then relaxes it \citep{liu}. Its authors already discuss long duplicated strings and use a four-word cap. Related work studies faster superword tokenization \citep{schmidt} and richer cross-boundary selection criteria \citep{tanase}. We use an intentionally smaller two-stage model. We measure which rules change. Speed and downstream modeling are outside the scope of the experiment.
+
+Source-Attributed BPE uses source information and merge skipping \citep{chizhov}. Our support screen counts distinct windows only for rules producing multi-run strings. \citet{tong} filter infrequent tokens after training and separately sample merges with probabilities based on counts. Our policies apply a count floor or choose uniformly from up to four candidates during training. BPE-dropout randomizes segmentation \citep{provilkov}. \citet{sawada} study encoding without explicit merge lists. We retain the lists to measure stability.
+
+\section{Controlled mixtures}
+\begin{table}[t]
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\toprule Suite & Source & Windows \\
+\midrule
+\rtable{1}
+\bottomrule
+\end{tabular*}
+\caption{Eligible 128-byte windows after filtering and deduplication. Sources within each suite form a three-way mixture.}
+\label{tab:data}
+\end{table}
+
+\subsection{Public inputs}
+Table~\ref{tab:data} gives the available pools. The language suite uses the sentence text fields of Universal Dependencies 2.15 English EWT, German GSD and French GSD training files. For code, we compare C++, Java and Python within Protocol Buffers v25.3. Using one project holds the broad application area relatively constant but does not equalize file roles. The book suite uses Project Gutenberg editions of Austen's \emph{Pride and Prejudice}, Darwin's \emph{On the Origin of Species} and the \emph{Federalist Papers}. The texts include front matter such as George Saintsbury's preface to the Austen edition. These sources cannot represent entire genres.
+
+We strip the leading block of lines starting with \# or // in each selected code file, including some preprocessor directives. We collapse whitespace to single ASCII spaces and form consecutive, nonoverlapping 128-byte windows separately inside each sentence, source file or prose paragraph. We discard incomplete tails, invalid UTF-8 slices and windows with fewer than three nonempty runs. We keep one copy of each byte string per pool, then remove any string shared by categories within a suite. No merge can cross a window boundary. Exact-window separation does not imply separation by document or author.
+
+Equal width gives a simple accounting identity. Moving 45 of 270 windows changes the donor and receiver shares by exactly $45/270$ of normalized continuation bytes. The frozen tokenizer also sees 270 separate anchor windows, so the fraction of distinct windows replaced across both stages is $45/540$. Word and final token shares can change by different amounts. Short sentences contribute no windows, and a multibyte character can straddle a cut.
+
+\subsection{Paired draws}
+For each suite and seed, we draw without replacement from each category. We use 90 windows for a balanced anchor, 90 for a balanced reference corpus, 36 for held-out evaluation and 45 spare windows. The reference has 34,560 bytes and the holdout 13,824. All policies within a trial share these draws.
+
+Let $A$ denote the reference, $P$ the within-source replacement and $S$ the source shift. We choose a donor and a distinct receiver. In $P$, we replace $m$ donor windows with fresh donor windows. In $S$, we replace the very same windows with fresh receiver windows. The other $270-m$ records are identical. For $m=45$, the category counts change from $(90,90,90)$ to $(45,135,90)$ in donor, receiver and untouched order. For $m=18$ they become $(72,108,90)$. The smaller replacement uses nested subsets of the larger draw.
+
+Every ordered pair of categories receives ten replicates. We use seeds 73000 through 73059 within each suite. Doses, policies and variants reuse records within a trial. We average paired differences within the six directions and give those directions equal weight.
+
+\section{Training and measurement}
+\subsection{A compact two-stage model}
+The initial alphabet contains all 256 byte values. The first 1,024 rules stay inside non-space runs with an optional preceding space. A trailing space stands alone. We count adjacent pairs including overlapping occurrences, choose the largest count, break ties by the two byte strings in lexicographic order and replace nonoverlapping occurrences left to right. The minimum count is two unless noted otherwise. An independent full-recount implementation in the tests checks the incremental trainer on small examples.
+
+After the prefix, we fit up to 256 continuation rules. \textbf{Tight} preserves the boundary restriction. \textbf{Relaxed} permits crossing spaces but caps each output at four nonempty whitespace-separated runs. A run can be a partial word, so this cap only approximates a word limit. The implementation does not reproduce the full UW pretokenizer, vocabulary, numerical handling or data volume.
+
+In the main \emph{frozen} comparison, the prefix is trained on the separate balanced anchor and reused for $A$, $P$ and $S$. This holds the representation at the start of the continuation constant. In a \emph{joint} check, each of $A$, $P$ and $S$ trains its own prefix before continuing on the same records. The second protocol allows prefix changes to propagate and also changes the number of distinct training windows from 540 to 270. These changes confound the comparison.
+
+\subsection{Displacement and its placebo}
+A rule is identified by its ordered pair of byte-string operands. Rank does not enter this identity. Moving a rule to a later rank within the list preserves it. For rule lists $X,Y$, with sets of elements $R_X,R_Y$, define
+\begin{equation}
+D(X,Y)=1-\frac{|R_X\cap R_Y|}{\max(|X|,|Y|)}.
+\label{eq:disp}
+\end{equation}
+We set $D=0$ for two empty lists. At equal length this is the fraction of the reference rules missing in the comparison. At unequal lengths, unfilled slots count against agreement. We use $A,P,S$ for the corresponding continuation lists and report
+\begin{equation}
+E=100\,[D(A,S)-D(A,P)]
+\label{eq:excess}
+\end{equation}
+in percentage points (pp). For instance, if two of ten rules disappear under resampling and three under the shift, $E$ is ten percentage points.
+
+We also truncate both lists to a common first $k$ when available. A separate order-sensitive score averages $D$ over every nested prefix up to the longer length, keeping the shorter list exhausted. For equal lengths and unique rules this is one minus average overlap \citep{webber}. Moving an early rule can affect several comparisons.
+
+\begin{figure*}[t]
+\centering\plot{1}
+\caption{Excess displacement at four rule cutoffs in the frozen Relaxed continuation. Colors and markers distinguish the two replacement sizes. Bars are nominal 95\% Monte Carlo intervals conditional on the source pools. The paired estimates and half-widths are in Table~\ref{tab:dose}'s CSV.}
+\label{fig:dose}
+\end{figure*}
+
+\subsection{What the intervals mean}
+For a trial-level statistic, let $s_d^2$ be its sample variance across the ten replicates in direction $d$. We report a normal-approximation half-width
+\begin{equation}
+h=\frac{1.96}{6}\sqrt{\sum_{d=1}^{6}\frac{s_d^2}{10}}.
+\end{equation}
+A policy contrast uses the variance of within-trial differences, preserving the pairing. The bars describe Monte Carlo variation given the finite pools and allocation of directions. They do not quantify uncertainty over new books, repositories or languages. They are exploratory and not adjusted for the number of comparisons.
+
+\section{What changed?}
+\begin{table}[t]
+\centering\tabtight
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule Suite & Policy & $P$ & $S$ & $E$ & $h$ \\
+\midrule
+\rtable{2}
+\bottomrule
+\end{tabular*}
+\caption{Frozen prefix, 45 replacements. $P$ and $S$ are percent displaced relative to the same reference. $E$ and its half-width $h$ are in points. Differences use unrounded trial values.}
+\label{tab:frozen}
+\end{table}
+\subsection{The resampling control is substantial}
+With a fixed prefix and 45 replacements, even the placebo displaces roughly one in four rules (Table~\ref{tab:frozen}). For languages, the Relaxed shift displaces 33.9\% of the reference list, but 23.9\% already changes after within-source replacement. The difference, 10.03 pp, corresponds to about 26 additional slots per 256-rule list on average. The analogous estimates are 6.86 pp for code and 3.97 pp for books. Excess displacement was positive in 60, 57 and 56 of the 60 trials per suite. A new set of seeds gave the same ordering (Appendix~\ref{sec:checks}).
+
+The means vary by direction. In code the excess ranges from 3.83 pp when C++ gives way to Python to 9.73 pp when Java gives way to C++ (Table~\ref{tab:directions}). These comparisons hold the byte change fixed. They are compatible with several explanations, including different amounts of repetitive code and different training support for the tokens already represented in the anchor.
+
+The smaller intervention produces less excess change at each displayed cutoff in each suite (Figure~\ref{fig:dose}). The excess varies across cutoffs. In the larger language shift it rises from 13.49 pp at 32 rules to 14.30 at 64, then falls to 10.03 at 256 (Table~\ref{tab:dose}). The result at one cutoff should not be extrapolated linearly to a larger vocabulary.
+
+\subsection{The effect of allowing cross-space merges}
+Table~\ref{tab:policy} gives paired differences relative to Relaxed. Reversing the sign of the Tight rows, the Relaxed-minus-Tight comparison is $+0.96\ci0.58$ pp in languages, $+0.56\ci0.62$ in code and $-0.70\ci0.59$ in books. The code interval includes zero, and the book contrast points in the opposite direction to the language contrast. Each contrast compares two complete continuation policies. Even rules that do not cross a space can change when a different rule wins an earlier competition.
+
+\begin{figure}[t]
+\centering\plot{2}
+\caption{Bridge minus other excess change. Cut scores the first 16 of each type against truncated lists. Full keeps those reference items but scores survival anywhere. Matched also changes which other rules are compared. Bars are conditional Monte Carlo intervals.}
+\label{fig:match}
+\end{figure}
+\begin{table}[t]
+\centering\tabtight
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule Suite & Bridge & Other & Diff. & $h$ & Gap \\
+\midrule
+\rtable{3}
+\bottomrule
+\end{tabular*}
+\caption{Full-list survival with rank matching, frozen Relaxed, 45 replacements. First four numeric columns are points. Gap is the mean absolute rank distance. See Figure~\ref{fig:match} for alternative reference sets.}
+\label{tab:match}
+\end{table}
+
+\section{What counts as a surviving rule?}
+A \emph{bridge} produces a byte string containing two or more nonempty whitespace-separated runs. A leading space alone does not qualify. The label depends on the output. A rule can extend an already multi-run token. Conversely, a rule ending in a space may still have only one run. We call the remaining rules \emph{other}.
+
+Within the frozen Relaxed continuation we evaluate three related comparisons (Figure~\ref{fig:match}). The first, \textbf{Cut}, computes Equation~\ref{eq:excess} on the first 16 bridges in each list, repeats this on the first 16 other rules and subtracts the latter score. A rule slipping to seventeenth counts as lost even if it remains in the learned tokenizer.
+
+\textbf{Full} keeps the first 16 reference items of each type but checks for each item $r$ anywhere in the comparison lists. Its contribution is $100(\mathbf{1}_{r\in P}-\mathbf{1}_{r\in S})$. The mean contribution for bridges minus the mean for other rules isolates the effect of widening the survival check while preserving the two groups selected from $A$.
+
+\textbf{Matched} retains full-list scoring and the same 16 reference bridges. In increasing rank order, each selects the nearest unused other rule in $A$, preferring the earlier one on ties. This reduces differences in when the two groups were learned, but does not impose equal frequency, byte length or context. All 60 reference trials per suite contributed (Table~\ref{tab:match}'s CSV).
+
+\subsection{The survival cutoff matters}
+Cut gives differences of $+0.10$, $+0.31$ and $-4.58$ pp in languages, code and books. Widening only the scoring lists gives $+5.94$, $+7.19$ and $-0.73$ pp. Rank matching then gives $+4.69$, $+5.73$ and $-0.73$ pp (Figure~\ref{fig:match} and Table~\ref{tab:match}). The large change between the first and last display is driven mainly by the survival criterion. All three compare the same shifts.
+
+Matching quality itself differs sharply. Mean rank gaps are 1.53 for languages, 2.18 for code and 21.92 for books (Table~\ref{tab:match}). The book interval spans zero and the reference groups are poorly aligned. It would be a mistake to interpret this as equivalence. An additional check requiring similar rank and equal occurrence count finds little common support for the books (Appendix~\ref{sec:checks}).
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrrr@{}}
+\toprule Suite & Policy & Rules & Bridges & Absent & BPT & Cost (\%) & $E$ & $\Delta E$ & $h_{\Delta}$ \\
+\midrule
+\rtable{4}
+\bottomrule
+\end{tabular*}
+\caption{Policy comparison, frozen prefix, 45 replacements. Counts and bytes per token (BPT) are means for the balanced reference tokenizer. Absent counts bridge rules whose output is missing as a literal substring in every held-out window. Cost is the mean paired percentage loss in BPT relative to Relaxed. $\Delta E$ subtracts Relaxed. $h_{\Delta}$ is the half-width of that paired contrast in points. A negative cost favors the alternative.}
+\label{tab:policy}
+\end{table*}
+
+\section{Compression and candidate policies}
+\subsection{Two secondary outcomes}
+We encode the same balanced held-out windows under each reference tokenizer. Bytes per token (BPT) is the total number of normalized bytes divided by the total number of output tokens. Higher is better. For alternative $q$ and Relaxed baseline $r$, we average $100(1-\mathrm{BPT}_q/\mathrm{BPT}_r)$ over trials. We did not measure model loss, storage size or inference time.
+
+Our second measure, $U$, is the number of bridge rules for which the concatenated output bytes occur as a literal substring of \emph{none} of the 108 held-out windows. Each qualifying rule contributes one, even if two rules yield the same string. Absence rules out a match. Presence alone cannot establish that a rule fires. Inspired by \citet{purason}, Appendix~\ref{sec:checks} also counts outputs never emitted as final tokens. Absence in a finite sample does not mean the rule contains a secret or appeared only once during training.
+
+\subsection{Count floor and randomized selection}
+\textbf{Floor6} raises the minimum occurrence count from two to six for every continuation rule, stopping when none qualifies. The floor applies during training. \textbf{Rand4} chooses uniformly among the best four currently eligible pairs, or fewer if necessary, before updating counts. We use common random seeds across perturbations and a separate seed for a same-corpus comparison.
+
+\begin{figure*}[t]
+\centering\plot{3}
+\caption{Paired changes relative to Relaxed. Positive cost means fewer held-out bytes per token. Positive $\Delta E$ means stronger excess displacement. Bars indicate conditional Monte Carlo intervals. The two panels measure distinct quantities. Neither is a privacy score.}
+\label{fig:trade}
+\end{figure*}
+
+Floor6 leaves about 74, 172 and 97 rules on average instead of 256 (Table~\ref{tab:policy}). Compression costs range from 1.94\% to 3.87\%, and full-list excess displacement increases in every suite. That result conflates stopping length with stability. All trials permit a 32-rule comparison, where the Floor6 and Relaxed mean effects coincide to the displayed precision (Table~\ref{tab:budget}). A count floor gives no reason to expect different early choices while the most frequent pair remains eligible.
+
+Rand4 has a mean cost close to zero in all three suites and a small negative mean change in $E$ (Figure~\ref{fig:trade}). Even without a data change, switching the random seed displaces 1.73\%, 4.08\% and 2.10\% of rules (Table~\ref{tab:budget}). Thus perturbing training adds another source of variation. A smaller contrast alone cannot establish a privacy benefit.
+
+\subsection{Restrict evidence only for bridges}
+\textbf{Guard5} and \textbf{Guard8} require the candidate pair to occur in at least five or eight different training windows when its output would be a bridge. Repeated occurrences within a row contribute only one unit of support. Other eligible rules can fill the budget. This differs from a global count floor in both what is screened and what happens to unfilled slots.
+
+Guard5 lowers mean $U$ from 9.9 to 3.1 in languages, 10.9 to 5.0 in code and 14.2 to 5.5 in books. Mean BPT costs and nominal half-widths are $0.006\ci0.036$\%, $0.027\ci0.050$\% and $0.144\ci0.057$\% (Table~\ref{tab:policy} and its CSV). The intervals for its three $\Delta E$ estimates all include zero. Appendix~\ref{sec:checks} tests a stricter holdout and final token use.
+
+Tight forces $U$ to zero by excluding bridges. Guard5 also selects fewer bridges. In languages, mean bridge counts fall from 41.0 to 21.0. To distinguish selection from recurrence, Appendix~\ref{sec:checks} also reports the fraction absent in each trial, averaged over trials.
+
+Guard8 brings mean $U$ below one in all suites at a mean BPT cost that reaches 1.06\% in books. Its paired $\Delta E$ is negative in languages and positive in books (Table~\ref{tab:policy}).
+
+\newpage
+Costs vary by trial. For Guard5, the book trials range from a 0.24\% improvement to a 0.67\% loss in BPT. The language and code cost intervals each include zero. None of the suite means is an upper bound for a new sample. We explored both thresholds on the evaluation pools. An independent collection is needed to assess a threshold chosen in advance.
+
+\section{Two checks on interpretation}
+\begin{table}[t]
+\centering\tabtight
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule Suite & Policy & $P$ & $S$ & $E$ & $h$ \\
+\midrule
+\rtable{5}
+\bottomrule
+\end{tabular*}
+\caption{Joint training on the same records for both stages, 45 replacements. Compare with Table~\ref{tab:frozen}. The measured objects are still the continuation rules.}
+\label{tab:joint}
+\end{table}
+
+\subsection{Let the prefix move}
+The frozen setup deliberately suppresses one source of variability. When the two stages train on the same sample and each treatment relearns its prefix, a continuation can receive a different inventory of operands before it makes any new choices. A rule that produces the same string through a different split now counts as different.
+
+For Relaxed, the placebo alone rises from 23.9\% to 42.1\% in languages, 24.6\% to 47.1\% in code and 23.7\% to 37.7\% in books (Tables~\ref{tab:frozen} and~\ref{tab:joint}). Excess displacement after subtracting this larger placebo is 13.32, 9.20 and 4.25 pp. In all three suites the mean for Relaxed is now below Tight. The paired contrast in languages, $-0.40\ci0.80$ pp, spans zero (Table~\ref{tab:joint}'s CSV). Here a rule moving into the prefix counts as lost. Crediting survival in either stage reverses the sign of the mean policy contrast in languages and code (Appendix~\ref{sec:checks}).
+
+One interpretation is that an earlier change cascades through later rules. Another is that training twice on the same records changes the continuation's opportunities relative to the independent anchor. Both mechanisms are compatible with this comparison. To isolate them, a follow-up would need to vary prefix sharing and prefix-data reuse separately.
+
+\begin{table}[t]
+\centering\tabtight
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule File & Prefix & Shared & Hits & First \\
+\midrule
+\rtable{6}
+\bottomrule
+\end{tabular*}
+\caption{UW release audit. Prefix counts exact leading rules shared with BPE. Shared counts rule identities common to the first $t$ merge rows of each file. We use the nominal vocabulary transition as a descriptive cutoff only. Hits count outputs with an ASCII letter, encoded space and ASCII letter. First is one-based. BPE uses its entire list.}
+\label{tab:uw}
+\end{table}
+
+\newpage
+\subsection{What the public files can verify}
+The four UW model releases have 200,000 entries in the model vocabulary and 199,757 serialized merge rules apiece (Table~\ref{tab:uw}'s CSV). We read only the public tokenizer JSON. Our conservative marker looks for consecutive ASCII letter, ByteLevel space symbol (U+0120) and ASCII letter in the concatenated operands. It misses many valid boundaries, including those beside punctuation, digits and non-ASCII letters. It is deliberately not treated as equivalent to the experimental bridge definition.
+
+The BPE file has no marker hits. The files t80k, t160k and t180k have 81,882, 28,351 and 14,136 respectively (Table~\ref{tab:uw}). The first t180k hit occurs at rule 179,993, but exact ordered agreement with BPE ends after 140,252 rules. The two lists share 179,991 rule identities among their first 180,000 entries. A mismatch at one early position can end common-prefix agreement even when nearly the entire set remains shared. The first differing rule is not a reliable estimate of the transition.
+
+The public training account matters here. \citet[][Appendix A.1]{liu} describe a 10 GB sample drawn by document from OLMo data, with the longest one percent truncated. The UW subset card distinguishes tokenizer training from encoding evaluation, and the parent OLMo mix card reports counts in documents, bytes and tokens.\footnote{\href{https://huggingface.co/datasets/UW/olmo-mix-1124-subset-p99}{UW sample documentation}. \href{https://huggingface.co/datasets/allenai/olmo-mix-1124}{OLMo parent data}. \href{https://huggingface.co/collections/UW/superbpe}{Public tokenizer collection}.}
+Sampling documents and truncating their lengths need not preserve parent token shares. The audit documents structural differences consistent with a later relaxation of boundaries. It does not identify actual training proportions.
+
+\clearpage
+\section{Discussion}
+A sensible interpretation depends on the decision being made. To compare tokenizer policies, a designer may care about how many of a fixed number of slots would be reassigned. For that decision, a resampling control and a common budget are essential. To judge the usefulness of a learned phrase, measure its use on held-out text in addition to tracking its survival. To judge privacy, neither quantity suffices.
+
+A simple counterexample explains the last distinction. Suppose every nonzero change in a source share displaces the same ten rules, irrespective of direction or magnitude. Displacement would then distinguish a changed sample from an unchanged one in this hypothetical example, but could not distinguish which share rose. Conversely, one perfectly stable rule set can conceal changes in order. The nested-prefix measurements in Table~\ref{tab:budget} and the public comparison in Table~\ref{tab:uw} illustrate why the chosen summary must be explicit.
+
+The next useful test is a prespecified replication on larger, document-disjoint pools. It should block by repository or book, vary the transition budget, and report the fraction of bridge rules with an acceptable comparison at similar rank and support. It should also evaluate any selected window threshold on data not used to choose it. That would test whether the inexpensive reduction in absent outputs survives changes to both the training scale and test coverage.
+
+\section{Conclusion}
+On average, a known shift in source composition displaces more continuation rules than equally large within-source resampling in these small experiments (Table~\ref{tab:frozen}). Whether relaxing boundaries increases that effect depends on the sources, prefix protocol and survival criterion (Tables~\ref{tab:joint} and~\ref{tab:both}). A support screen can reduce absent bridge outputs at small compression cost, but its effect on the main stability measure is inconsistent (Table~\ref{tab:policy}). None of these findings establishes mixture recovery or privacy protection.
+
+\section*{Limitations}
+The experiment uses small normalized byte windows, three categories per suite and one principal prefix budget. A source label can carry genre, formatting, domain and preprocessing differences in addition to language. The code samples come from a single repository. The books confound authorship and subject matter. Holdouts share no exact windows with training within a trial. They can share documents. Overlap in larger context, shared boilerplate and recurring phrases can influence both compression and recurrence.
+
+Our two-stage BPE simplifies the UW training procedure. A non-whitespace run can contain part of a word, and conditioning on the first 16 bridges selects a nonrandom subset. A short balanced holdout may miss perfectly ordinary phrases. Multiple windows can come from one author or file. The conditional Monte Carlo intervals do not address these design choices. Larger experiments could reverse the ordering of policies.
+
+\section*{Ethical considerations}
+The experiments use public, hash-checked inputs. The distributed measurements exclude corpus text, raw token strings and membership labels. The public release comparison is descriptive. It cannot certify a tokenizer as safe to publish. No protected corpus, person or confidential source is identified.
+
+\section*{Acknowledgments}
+We thank the authors of the BPE mixture and SuperBPE studies and the contributors to the public data and tokenizer releases. OpenAI tools assisted with literature searches, implementation, experiments, analysis, figures, drafting and the supplementary checks. The results are presented as an exploratory working paper.
+
+\clearpage
+\input{references.tex}
+\clearpage
+\appendix
+\input{appendix.tex}
+\end{document}
