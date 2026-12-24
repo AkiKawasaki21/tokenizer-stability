@@ -1,0 +1,100 @@
+\section{Direction-specific checks}
+\begin{table}[!ht]
+\centering\tabtight
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllrr@{}}
+\toprule Suite & Donor & Receiver & $E$ & Rank \\
+\midrule
+\rtable{7}
+\bottomrule
+\end{tabular*}
+\caption{Frozen Relaxed, 45 replacements. Each row averages ten draws. Rank is the excess for the mean displacement over nested prefixes, also in points. The categories are the same as in Table~\ref{tab:data}.}
+\label{tab:directions}
+\end{table}
+
+A direction is an ordered donor and receiver, not a random pair of trials. For example, the first row replaces English with German and compares it to replacing English with fresh English. Reversing the labels changes both what is removed and the placebo source. There is no symmetry requirement.
+
+\section{Budget and training noise}
+Table~\ref{tab:budget} reports three different checks. The first compares sets cut at a common length of 32 rules. Each of the three lists must reach 32. The second changes only the training seed while holding the reference corpus and prefix fixed. Deterministic policies receive zero by construction. Rand4 uses the replicate seed plus 900,000 for the main comparisons and plus 950,000 for the alternate reference. The last column replaces the final set distance with the average over every prefix length. This gives early rules more chances to affect the score.
+
+\begin{table}[t]
+\centering\tabtight
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule Suite & Policy & $n$ & $E_{32}$ & RNG & Rank \\
+\midrule
+\rtable{8}
+\bottomrule
+\end{tabular*}
+\caption{Frozen prefix, 45 replacements. $n$ gives trials eligible at 32 rules. RNG is the percentage displaced for the same data under a seed change, not an excess. $E_{32}$ and Rank are points.}
+\label{tab:budget}
+\end{table}
+
+\section{Dose and cutoff values}
+Table~\ref{tab:dose} gives the estimates in Figure~\ref{fig:dose}. Each row uses 60 trials. The same 256-rule list supplies all four cutoffs in each trial.
+\begin{table}[!ht]
+\centering\tabtight
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule Suite & $m$ & 32 & 64 & 128 & 256 \\
+\midrule
+\rtable{9}
+\bottomrule
+\end{tabular*}
+\caption{Excess displacement in points for the first $k$ rules, frozen Relaxed. $m$ counts replaced windows. The columns are nested, not independent observations.}
+\label{tab:dose}
+\end{table}
+
+\section{Reproduction notes}
+The package provides a SHA-256 manifest, commands to regenerate tables and figures, and offline checks of the main statistics. There are 60 replicates per suite and 14 paired rows per replicate, covering six policies at two doses plus two joint policies at the larger dose. The 2,520 rows are not 2,520 independent experiments. No raw windows or individual rule strings are distributed.
+
+The source inventory lists the treebanks, book editions, source archive paths, UW release cards and exact file digests. The same data loader rejects changed downloads. The table generators use unrounded trial values, so subtracting printed columns can differ by a final digit. For reproducibility use the CSV fields, not values transcribed from the PDF.
+
+\clearpage
+\section{Additional checks after the initial study}
+\label{sec:checks}
+After inspecting the main results, we ran additional checks on the same pools with 45 replacements and 60 trials per suite. All intervals use Equation~(3). The \texttt{review} directory contains scripts and results.
+
+\subsection{New draws from the same pools}
+With seeds 73060 through 73119, frozen Relaxed excess displacement averaged $10.67\ci0.70$ pp in languages, $6.17\ci0.81$ in code and $4.26\ci0.75$ in books. This checks sensitivity to the choice of seeds. It does not test new sources.
+
+\subsection{Rules that move across stages}
+A reference continuation rule can move into the prefix in joint training. We score each of the 256 reference continuation rules against either the comparison continuation alone or all 1,280 comparison rules. In both cases, we subtract the percentage surviving the shift from the percentage surviving the placebo, keeping 256 as the denominator.
+
+\begin{table}[!ht]
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule Suite & Continuation & Either stage \\
+\midrule
+\stable{10}
+\bottomrule
+\end{tabular*}
+\caption{Joint training. Relaxed minus Tight excess displacement in points under two survival criteria.}
+\label{tab:both}
+\end{table}
+
+For languages under Relaxed, 8.33\% of reference continuation rules occur in the placebo prefix and 11.43\% in the shifted prefix. Under Tight the shares are 12.11\% and 16.68\%. Table~\ref{tab:both} shows how this difference in movement affects the policy comparison. The sign changes for languages and code. The code interval for either-stage survival includes zero.
+
+\subsection{Can the matches be made closer?}
+We repeated the greedy matching in Section~6, requiring equal pair counts at selection and a rank gap of at most five. Of 960 bridge selections per suite, we matched 84.2\% for languages, 69.0\% for code and just 13.6\% for books. This exploratory tolerance leaves very different subsets.
+
+\subsection{What the holdout shares with training}
+We traced each window to its possible source sentences, files or paragraphs before deduplication. We counted an overlap only when both the held-out window and a window from the anchor or balanced reference had one unambiguous origin in common.
+
+Of 6,480 held-out draws per suite, 59 shared a sentence in the language suite, 5,463 shared a file in code and 1,377 shared a paragraph in books. These are lower bounds. They count draws across trials. No identical window occurred in training and evaluation within a trial.
+
+We retained the trained tokenizers and sampled 36 new windows per category, using the original seed plus 2,000,000. We excluded the original holdout windows and every sentence, file or paragraph represented in the anchor or any training condition for that trial. This changes which texts are eligible and can favor shorter files. All books and the code repository remain the same.
+
+\begin{table}[!ht]
+\centering\tabtight
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule Suite & $U_r$ & $U_g$ & BPT cost (\%) \\
+\midrule
+\stable{11}
+\bottomrule
+\end{tabular*}
+\caption{Stricter holdout. $U_r$ and $U_g$ count absent bridge outputs for Relaxed and Guard5, respectively. Cost is the paired mean loss under Guard5.}
+\label{tab:separate}
+\end{table}
+
+\subsection{Literal presence and actual use}
+On the original holdout the mean percentage of bridge outputs absent per trial falls from 24.1 to 14.3 in languages, 21.1 to 13.0 in code and 15.1 to 8.3 in books. The difference in counts therefore reflects more than the reduction in the number of bridges.
+
+We also encoded the holdout and counted continuation rules whose output never appeared as a final token. Among bridges alone, Guard5 reduced this count by 10.08, 7.33 and 12.75 on average. Across \emph{all} continuation rules the changes were $+0.88\ci0.92$, $-0.30\ci0.72$ and $+2.77\ci1.07$. Intermediate merges can help create other tokens without ever appearing as final tokens. Neither measure by itself establishes whether a rule is useful.

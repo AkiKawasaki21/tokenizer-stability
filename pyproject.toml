@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "superword-leak"
+version = "0.1.0"
+description = "Paired, known-composition sensitivity study of two-stage byte pair tokenization"
+requires-python = ">=3.10"
+authors = [{name = "Aleksa Vujosevic"}]
+dependencies = []
+
+[project.optional-dependencies]
+figures = ["matplotlib>=3.8,<4"]
+
+[project.scripts]
+superword-leak = "superword_leak.__main__:main"
+
+[tool.setuptools]
+packages = ["superword_leak"]
+
+[tool.setuptools.package-data]
+superword_leak = ["sources.json"]

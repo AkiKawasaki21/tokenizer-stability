@@ -1,0 +1,57 @@
+{
+  "en": {
+    "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_English-EWT/r2.15/en_ewt-ud-train.conllu",
+    "sha256": "a049fc40822e21593ff89ccd0a4b081443f09fae71b61f813c624aa598f6c566",
+    "size": 14190227
+  },
+  "fr": {
+    "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_French-GSD/r2.15/fr_gsd-ud-train.conllu",
+    "sha256": "a539328e9a2b3832ee904ed52ae653cfef6026ba8e99707024d9e3d0e67a730c",
+    "size": 23040097
+  },
+  "de": {
+    "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_German-GSD/r2.15/de_gsd-ud-train.conllu",
+    "sha256": "cb1326edce0e4f61847416235611ae6a15d0fed9c8e403c355a1edd9a23b2c77",
+    "size": 19630685
+  },
+  "protobuf.tar.gz": {
+    "url": "https://codeload.github.com/protocolbuffers/protobuf/tar.gz/refs/tags/v25.3",
+    "sha256": "d19643d265b978383352b3143f04c0641eea75a75235c111cc01a1350173180e",
+    "size": 5878962
+  },
+  "austen": {
+    "url": "https://www.gutenberg.org/files/1342/1342-0.txt",
+    "sha256": "81300b79e8a8d65ac530a97578417d06137e3bbc90622a10a65e5036183d2500",
+    "size": 738046
+  },
+  "federalist": {
+    "url": "https://www.gutenberg.org/cache/epub/1404/pg1404.txt",
+    "sha256": "0b92fadc9d7afd767eefd27805a20e44417ff26d1fb2f964229f39dcc7b2a65d",
+    "size": 1186849
+  },
+  "darwin": {
+    "url": "https://www.gutenberg.org/cache/epub/1228/pg1228.txt",
+    "sha256": "362142cb7c6f90850477520cfe2a62fe423ae92ea8eb6d9cd8b30ddb39de60b9",
+    "size": 970611
+  },
+  "uw.json": {
+    "url": "https://huggingface.co/UW/OLMo2-8B-SuperBPE-t180k/resolve/695ddc45fcb484a86f75e6c7ccd38e9aab3a4b50/tokenizer.json",
+    "sha256": "c59b266e1dc9a768b2d69493c3f6eb3e46db7deb723411c958fe65ee06c28533",
+    "size": 14746941
+  },
+  "uw80.json": {
+    "url": "https://huggingface.co/UW/OLMo2-8B-SuperBPE-t80k/resolve/aee0ef4c2415c523a47624474e5fbdb24319eeff/tokenizer.json",
+    "sha256": "0a9b5dda03c25cd1dbc2c44b48695694548f4a921b13b3a092c0e1be355cd608",
+    "size": 15747089
+  },
+  "uw160.json": {
+    "url": "https://huggingface.co/UW/OLMo2-8B-SuperBPE-t160k/resolve/1653a12718a4fd3b71871a6f20d9b4d478997a14/tokenizer.json",
+    "sha256": "10479a88c42820c1e0bac80b08337268ca3103a0dcf06156082c666d637d7acb",
+    "size": 14936627
+  },
+  "uwbase.json": {
+    "url": "https://huggingface.co/UW/OLMo2-8B-BPE/resolve/613df229ec6e5df29b6014b3f89aeaaec8f3fc7f/tokenizer.json",
+    "sha256": "ce71bfb1796eb5eaf8a0ee829fdb3f5ae109a0215695d9d354e7dbdfde3a96bb",
+    "size": 14603278
+  }
+}

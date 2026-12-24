@@ -1,0 +1,23 @@
+.venv/
+data/
+__pycache__/
+*.pyc
+*.egg-info/
+.DS_Store
+paper/*.aux
+paper/*.out
+paper/*.log
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.bbl
+paper/*.blg
+
+# Private drafts, generated bundles and local builds
+output/
+review/REPORT.md
+build/
+dist/
+*.so
+*.dylib
+results/replay*/
+results/smoke/
