@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "Please cite this working paper and the version of the accompanying code you used."
 title: "Training Mixtures and the Stability of Two-Stage Byte-Pair Encoding"
 type: software
+repository-code: "https://github.com/AkiKawasaki21/tokenizer-stability"
 version: "1.0.0"
 authors:
   - family-names: Vujosevic

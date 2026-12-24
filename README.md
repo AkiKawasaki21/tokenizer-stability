@@ -1,8 +1,10 @@
 # Training mixtures and the stability of two-stage BPE
 
-**How many tokenizer rules change just because we sampled different text?** In 360 paired trials, replacing one-sixth of the training windows with fresh text from the same source displaced **16.56%** of continuation rules. Switching sources displaced **26.62%**. The difference was **10.05 percentage points** (conditional 95% Monte Carlo interval **9.91–10.20**).
+[![Verify tokenizer experiments](https://github.com/AkiKawasaki21/tokenizer-stability/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/AkiKawasaki21/tokenizer-stability/actions/workflows/verify.yml) · [Download the paper](https://github.com/AkiKawasaki21/tokenizer-stability/releases/download/v1.0.0/Tokenizer-Stability-Replication.pdf) · [Version 1.0.0](https://github.com/AkiKawasaki21/tokenizer-stability/releases/tag/v1.0.0)
 
-[Read the seven-page working paper](paper/main.pdf) · [Inspect the study plan](replication/PLAN.md) · [Reproduce the results](replication/README.md) · [See all trial records](results/replication/trials.csv)
+**How much does switching sources change a tokenizer beyond ordinary resampling?** In 360 paired trials, replacing one-sixth of the continuation training windows with fresh text from the same source displaced **16.56%** of continuation rules. Switching sources displaced **26.62%**. The difference was **10.05 percentage points** (conditional 95% Monte Carlo interval **9.91–10.20**).
+
+[Read the paper on GitHub](paper/main.pdf) · [Inspect the study plan](replication/PLAN.md) · [Reproduce the results](replication/README.md) · [See all trial records](results/replication/trials.csv)
 
 ![Mean excess displacement ranged from 3.65 and 4.42 points in books to 13.28 and 16.76 points in parliamentary text. Code panels measured 10.23 and 11.98 points.](results/replication/primary.png)
 
